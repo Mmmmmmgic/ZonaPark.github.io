@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Galería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="sistema-interno.css" />
+  </head>
+  <body data-page="galeria">
+    <div class="sistema-empleados">
+      <aside class="barra-lateral">
+        <div class="marca-sistema">
+          <a href="index.html">Zona<span>Park</span></a>
+          <p>Sistema interno de operaciones</p>
+        </div>
+        <nav class="menu-sistema">
+          <a href="empleados.html"><i class="bx bx-home-alt-2"></i>Resumen</a>
+          <a href="clientes.html"><i class="bx bx-user-plus"></i>Clientes</a>
+          <a href="proyectos-admin.html"><i class="bx bx-briefcase-alt-2"></i>Proyectos</a>
+          <a href="seguimiento-admin.html"><i class="bx bx-list-check"></i>Seguimiento</a>
+          <a href="galeria-admin.html" class="activo"><i class="bx bx-image-add"></i>Galería</a>
+          <a href="servicios-admin.html"><i class="bx bx-wrench"></i>Servicios</a>
+          <a href="notificaciones-admin.html"><i class="bx bx-bell"></i>Notificaciones</a>
+          <a href="proyectos.html"><i class="bx bx-user-circle"></i>Zona cliente</a>
+          <a href="index.html"><i class="bx bx-left-arrow-alt"></i>Volver al portal</a>
+        </nav>
+      </aside>
+
+      <main class="contenido-sistema">
+        <section class="barra-superior">
+          <div>
+            <h1>Galería</h1>
+            <p>Subida de fotos que luego aparecerán en la galería de zona cliente.</p>
+          </div>
+          <div class="acciones-superiores">
+            <span class="etiqueta">Proyecto vinculado</span>
+          </div>
+        </section>
+
+        <section class="rejilla-principal" style="margin-top: 20px;">
+          <div class="columna">
+            <section class="panel">
+              <div class="cabecera-panel">
+                <div>
+                  <h2>Nueva imagen</h2>
+                  <p>Selecciona proyecto, etapa y visibilidad para el cliente.</p>
+                </div>
+                <span class="etiqueta">Conectado</span>
+              </div>
+
+              <form class="formulario" id="formularioGaleriaAdmin">
+                <div class="campo amplio">
+                  <label for="proyectoGaleria">Proyecto</label>
+                  <select id="proyectoGaleria" name="projectId" data-proyecto-select required></select>
+                </div>
+                <div class="campo">
+                  <label for="trackingIdGaleria">Etapa vinculada</label>
+                  <select id="trackingIdGaleria" name="trackingId">
+                    <option value="">Sin etapa especifica</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="visibleGaleria">Visible al cliente</label>
+                  <select id="visibleGaleria" name="visibleToClient">
+                    <option value="true">Sí</option>
+                    <option value="false">No</option>
+                  </select>
+                </div>
+                <div class="campo amplio">
+                  <label for="archivoGaleria">Imagen</label>
+                  <input id="archivoGaleria" type="file" accept="image/*" required />
+                </div>
+                <div class="campo amplio">
+                  <label for="descripcionGaleria">Descripción</label>
+                  <textarea id="descripcionGaleria" name="description"></textarea>
+                </div>
+                <div class="acciones-formulario">
+                  <button type="submit" class="boton-principal">Subir foto</button>
+                  <button type="reset" class="boton-secundario">Limpiar</button>
+                </div>
+                <div class="campo amplio">
+                  <span id="estadoGaleriaAdmin" class="etiqueta">Esperando imagen</span>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="columna">
+            <section class="panel">
+              <div class="cabecera-panel">
+                <div>
+                  <h2>Registro de imágenes</h2>
+                  <p>Las fotos subidas aparecerán aquí y podrán reflejarse en zona cliente.</p>
+                </div>
+                <span class="etiqueta">Conectado</span>
+              </div>
+
+              <div class="lista-simple" id="listaGaleriaAdmin" hidden></div>
+
+              <div class="panel-vacio" id="vacioGaleria">
+                <div>
+                  <i class="bx bx-image"></i>
+                  <h3>No hay imágenes registradas</h3>
+                  <p>
+                    Cuando subas la primera foto, quedará registrada aquí y disponible
+                    para el flujo del proyecto.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="sistema-interno.js"></script>
+  </body>
+</html>

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Servicios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      :root {
+        --fondo: #0b1117;
+        --fondo-panel: #101823;
+        --fondo-panel-suave: #132131;
+        --borde: rgba(64, 103, 148, 0.38);
+        --texto: #f5f7fb;
+        --texto-suave: #b7c4d3;
+        --dorado: #d0aa4c;
+        --rosa: #ff1f73;
+        --cian: #12d1ff;
+        --azul: #2f89ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Outfit", sans-serif;
+        color: var(--texto);
+        background: #0b1117;
+      }
+
+      .pagina-servicios {
+        padding: 92px 22px 90px;
+      }
+
+      .contenedor-servicios {
+        width: min(1240px, 100%);
+        margin: 0 auto;
+      }
+
+      .bloque-encabezado {
+        text-align: center;
+        max-width: 860px;
+        margin: 0 auto 18px;
+      }
+
+      .subtitulo-seccion {
+        margin: 0 0 16px;
+        color: var(--dorado);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .bloque-encabezado h1,
+      .titulo-comparador,
+      .titulo-panel {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        line-height: 1.04;
+        font-weight: 800;
+      }
+
+      .bloque-encabezado p,
+      .subtexto-comparador,
+      .texto-panel {
+        margin: 18px auto 0;
+        max-width: 760px;
+        color: var(--texto-suave);
+        font-size: clamp(1rem, 2.2vw, 1.2rem);
+        line-height: 1.8;
+      }
+
+      .panel-servicios,
+      .panel-comparador,
+      .tarjeta-servicio,
+      .panel-cta {
+        background: linear-gradient(180deg, rgba(18, 25, 34, 0.98), rgba(11, 17, 23, 0.98));
+        border: 1px solid var(--borde);
+        border-radius: 28px;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      .panel-servicios {
+        overflow: hidden;
+        margin-bottom: 42px;
+      }
+
+      .escena-servicios {
+        position: relative;
+        min-height: 620px;
+        background:
+          linear-gradient(rgba(8, 13, 18, 0.38), rgba(8, 13, 18, 0.55)),
+          url("Imagenes/parqueo.jpg") center / cover no-repeat;
+      }
+
+      .capa-cuadricula {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(18, 209, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(18, 209, 255, 0.08) 1px, transparent 1px);
+        background-size: 54px 54px;
+        pointer-events: none;
+      }
+
+      .punto-servicio {
+        position: absolute;
+        transform: translate(-50%, -50%);
+      }
+
+      .boton-punto {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(10, 17, 24, 0.92);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        position: relative;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.45s ease, box-shadow 0.5s ease;
+      }
+
+      .boton-punto:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 8px rgba(208, 170, 76, 0.06);
+      }
+
+      .boton-punto img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+      }
+
+      .halo {
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        animation: pulso 2.2s infinite;
+      }
+
+      .tarjeta-info {
+        position: absolute;
+        width: min(320px, calc(100vw - 70px));
+        padding: 24px;
+        border-radius: 24px;
+        background: rgba(14, 22, 31, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(12px);
+        transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .punto-servicio:hover .tarjeta-info,
+      .punto-servicio:focus-within .tarjeta-info {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .tarjeta-info h3 {
+        margin: 0 0 10px;
+        font-size: 1.45rem;
+      }
+
+      .tarjeta-info p {
+        margin: 0 0 16px;
+        color: var(--texto-suave);
+        line-height: 1.65;
+      }
+
+      .lista-info {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--texto);
+        display: grid;
+        gap: 10px;
+      }
+
+      .punto-martillo {
+        top: 30%;
+        left: 24%;
+      }
+
+      .punto-gota {
+        top: 47%;
+        left: 61%;
+      }
+
+      .punto-flecha {
+        top: 69%;
+        left: 39%;
+      }
+
+      .punto-pluma {
+        top: 24%;
+        left: 77%;
+      }
+
+      .punto-martillo .tarjeta-info {
+        top: 92px;
+        left: -20px;
+      }
+
+      .punto-gota .tarjeta-info {
+        top: 92px;
+        right: -24px;
+      }
+
+      .punto-flecha .tarjeta-info {
+        bottom: 92px;
+        left: -10px;
+      }
+
+      .punto-pluma .tarjeta-info {
+        top: 92px;
+        right: -20px;
+      }
+
+      .magenta {
+        border-color: rgba(255, 31, 115, 0.42);
+      }
+
+      .cian {
+        border-color: rgba(18, 209, 255, 0.38);
+      }
+
+      .dorado {
+        border-color: rgba(208, 170, 76, 0.42);
+      }
+
+      .azul {
+        border-color: rgba(47, 137, 255, 0.38);
+      }
+
+      .franja-ayuda {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 22px 26px;
+        background: rgba(16, 24, 33, 0.98);
+        color: var(--texto-suave);
+        text-align: center;
+      }
+
+      .franja-ayuda i {
+        color: var(--dorado);
+        font-size: 1.2rem;
+      }
+
+      .bloque-comparador {
+        margin-bottom: 48px;
+      }
+
+      .encabezado-comparador {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 24px;
+      }
+
+      .titulo-comparador {
+        font-size: clamp(1.9rem, 4vw, 3rem);
+      }
+
+      .panel-comparador {
+        padding: 30px;
+      }
+
+      .comparador {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .comparador img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .imagen-despues {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 50% 0 0);
+      }
+
+      .control-comparador {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 4px;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        transform: translateX(-50%);
+        cursor: ew-resize;
+      }
+
+      .control-comparador::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 74px;
+        height: 74px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: rgba(13, 21, 30, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      }
+
+      .control-comparador i {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2rem;
+        color: white;
+        z-index: 1;
+      }
+
+      .nota-comparador {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        color: var(--texto-suave);
+        text-align: center;
+      }
+
+      .nota-comparador i {
+        color: var(--dorado);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .bloque-tarjetas {
+        margin-bottom: 40px;
+      }
+
+      .encabezado-panel {
+        max-width: 620px;
+        margin: 0 auto 20px;
+        text-align: center;
+      }
+
+      .titulo-panel {
+        font-size: clamp(1.3rem, 2.8vw, 2rem);
+        margin-top: 8px;
+      }
+
+      .rejilla-servicios {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .tarjeta-servicio {
+        padding: 28px;
+        border-radius: 24px;
+        transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease,
+          background 0.45s ease;
+      }
+
+      .tarjeta-servicio:hover,
+      .panel-cta:hover,
+      .panel-servicios:hover,
+      .panel-comparador:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.24);
+      }
+
+      .cabecera-tarjeta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .icono-servicio {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        background: rgba(17, 27, 38, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .icono-servicio img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+      }
+
+      .tarjeta-servicio h3 {
+        margin: 0;
+        font-size: 1.45rem;
+      }
+
+      .tarjeta-servicio p {
+        margin: 0 0 18px;
+        color: var(--texto-suave);
+        line-height: 1.75;
+        font-size: 1.02rem;
+      }
+
+      .tarjeta-servicio ul {
+        margin: 0;
+        padding-left: 20px;
+        display: grid;
+        gap: 10px;
+        color: var(--texto);
+      }
+
+      .panel-cta {
+        padding: 42px;
+        text-align: center;
+        background: linear-gradient(135deg, rgba(208, 170, 76, 0.08), rgba(18, 25, 34, 0.98));
+        transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+      }
+
+      .panel-cta h2 {
+        margin: 0 0 14px;
+        font-size: clamp(1.9rem, 4vw, 2.7rem);
+      }
+
+      .panel-cta p {
+        margin: 0 auto 26px;
+        max-width: 620px;
+        color: var(--texto-suave);
+        line-height: 1.75;
+      }
+
+      .boton-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 28px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        color: #10161d;
+        background: linear-gradient(135deg, #d0aa4c, #be8d28);
+        transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+      }
+
+      .boton-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px rgba(190, 141, 40, 0.2);
+        filter: brightness(1.03);
+      }
+
+      .magenta {
+        border-color: rgba(208, 170, 76, 0.28);
+      }
+
+      .cian {
+        border-color: rgba(64, 103, 148, 0.38);
+      }
+
+      .dorado {
+        border-color: rgba(208, 170, 76, 0.34);
+      }
+
+      .azul {
+        border-color: rgba(64, 103, 148, 0.38);
+      }
+
+      @keyframes pulso {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.45;
+        }
+
+        50% {
+          transform: scale(1.12);
+          opacity: 0.1;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .pagina-servicios {
+          padding-top: 86px;
+        }
+
+        .escena-servicios {
+          min-height: 760px;
+        }
+
+        .rejilla-servicios {
+          grid-template-columns: 1fr;
+        }
+
+        .punto-martillo .tarjeta-info,
+        .punto-gota .tarjeta-info,
+        .punto-flecha .tarjeta-info,
+        .punto-pluma .tarjeta-info {
+          left: 50%;
+          right: auto;
+          top: auto;
+          bottom: -250px;
+          transform: translateX(-50%) translateY(12px);
+        }
+
+        .punto-servicio:hover .tarjeta-info,
+        .punto-servicio:focus-within .tarjeta-info {
+          transform: translateX(-50%) translateY(0);
+        }
+
+        .panel-servicios {
+          margin-bottom: 280px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .pagina-servicios {
+          padding-inline: 14px;
+          padding-bottom: 70px;
+          padding-top: 68px;
+        }
+
+        .bloque-encabezado h1,
+        .titulo-panel,
+        .titulo-comparador {
+          max-width: 11ch;
+          margin-inline: auto;
+        }
+
+        .encabezado-panel {
+          max-width: 430px;
+          margin-bottom: 14px;
+        }
+
+        .texto-panel {
+          font-size: 0.98rem;
+          line-height: 1.65;
+          max-width: 420px;
+        }
+
+        .escena-servicios {
+          min-height: 820px;
+        }
+
+        .boton-punto {
+          width: 58px;
+          height: 58px;
+        }
+
+        .boton-punto img {
+          width: 28px;
+          height: 28px;
+        }
+
+        .panel-comparador,
+        .panel-cta {
+          padding: 20px;
+        }
+
+        .control-comparador::before {
+          width: 62px;
+          height: 62px;
+        }
+
+        .franja-ayuda {
+          padding: 18px 16px;
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controles-menu">
+      <button class="boton-menu" type="button" aria-label="Abrir menu lateral">
+        <i class="bx bx-menu"></i>
+      </button>
+      <button
+        class="boton-fijar"
+        type="button"
+        aria-label="Fijar menu lateral"
+        aria-pressed="false"
+      >
+        <i class="bx bx-pin"></i>
+      </button>
+    </div>
+
+    <aside class="menu-lateral">
+      <div class="marca-menu-lateral">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+        <p>Accesos directos del portal</p>
+      </div>
+
+      <nav class="enlaces-menu-lateral">
+        <a href="planes.html"><i class="bx bx-layer"></i>Planes</a>
+        <a href="contacto.html"><i class="bx bx-phone-call"></i>Contacto</a>
+        <a href="nosotros.html"><i class="bx bx-buildings"></i>Acerca de nosotros</a>
+      </nav>
+    </aside>
+
+    <div class="fondo-menu-lateral"></div>
+
+    <header class="encabezado-sitio">
+      <nav class="barra-navegacion">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+
+        <ul class="enlaces-navegacion">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="diagnostico.html">Diagnostico</a></li>
+          <li><a href="servicios.html" class="activo">Servicios</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="pagina-servicios">
+      <div class="contenedor-servicios">
+        <section class="bloque-encabezado">
+          <p class="subtitulo-seccion">Servicios</p>
+          <h1>El Inspector Virtual</h1>
+          <p>
+            Explora cada servicio de forma interactiva. Pasa el cursor sobre el
+            parqueo para descubrir las soluciones que usamos para renovar,
+            corregir y optimizar cada espacio.
+          </p>
+        </section>
+
+        <section class="panel-servicios">
+          <div class="escena-servicios">
+            <div class="capa-cuadricula"></div>
+
+            <div class="punto-servicio punto-martillo">
+              <button class="boton-punto" type="button" aria-label="Reparacion de paños">
+                <span class="halo"></span>
+                <img src="Imagenes/martillo.png" alt="Martillo" />
+              </button>
+
+              <article class="tarjeta-info magenta">
+                <h3>Reparación de Paños</h3>
+                <p>
+                  Demolición y reconstrucción de secciones dañadas con concreto
+                  de alta resistencia y acabados preparados para el tránsito.
+                </p>
+                <ul class="lista-info">
+                  <li>Evaluación estructural</li>
+                  <li>Demolición controlada</li>
+                  <li>Vertido de concreto premium</li>
+                  <li>Curado acelerado</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="punto-servicio punto-gota">
+              <button class="boton-punto" type="button" aria-label="Nivelacion de suelos">
+                <span class="halo"></span>
+                <img src="Imagenes/gota.png" alt="Gota" />
+              </button>
+
+              <article class="tarjeta-info cian">
+                <h3>Nivelación de Suelos</h3>
+                <p>
+                  Eliminamos baches, charcos y desniveles para mejorar drenaje,
+                  seguridad y lectura visual del parqueo.
+                </p>
+                <ul class="lista-info">
+                  <li>Mapeo topográfico</li>
+                  <li>Relleno y compactación</li>
+                  <li>Sistema de drenaje</li>
+                  <li>Acabado liso</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="punto-servicio punto-flecha">
+              <button class="boton-punto" type="button" aria-label="Senalizacion termoplastica">
+                <span class="halo"></span>
+                <img src="Imagenes/flecha.png" alt="Flecha" />
+              </button>
+
+              <article class="tarjeta-info dorado">
+                <h3>Señalización Termoplástica</h3>
+                <p>
+                  Pintura de alta durabilidad con aplicación reflectante para
+                  líneas, flechas, cruces y guías de circulación.
+                </p>
+                <ul class="lista-info">
+                  <li>Diseño personalizado</li>
+                  <li>Pintura termoplástica</li>
+                  <li>Microesferas reflectantes</li>
+                  <li>Garantía prolongada</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="punto-servicio punto-pluma">
+              <button class="boton-punto" type="button" aria-label="Diseno de flujo">
+                <span class="halo"></span>
+                <img src="Imagenes/pluma.png" alt="Pluma" />
+              </button>
+
+              <article class="tarjeta-info azul">
+                <h3>Diseño de Flujo</h3>
+                <p>
+                  Optimizamos la circulación vehicular y peatonal para que el
+                  espacio se vea claro, intuitivo y seguro.
+                </p>
+                <ul class="lista-info">
+                  <li>Análisis de tráfico</li>
+                  <li>Simulación 3D</li>
+                  <li>Señalética direccional</li>
+                  <li>Zonas seguras</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="franja-ayuda">
+            <i class="bx bx-bell"></i>
+            <p>Pasa el cursor sobre los puntos para explorar cada servicio.</p>
+          </div>
+        </section>
+
+        <section class="bloque-comparador">
+          <div class="encabezado-comparador">
+            <p class="subtitulo-seccion">Antes y Después</p>
+            <h2 class="titulo-comparador">Desliza y compara la transformación.</h2>
+            <p class="subtexto-comparador">
+              Mueve el control para ver cómo cambia un parqueo cuando se
+              corrige la base, se organiza el flujo y se renueva la señalización.
+            </p>
+          </div>
+
+          <div class="panel-comparador">
+            <div class="comparador" id="comparador">
+              <img src="Imagenes/parqueoV.png" alt="Parqueo antes de la mejora" />
+
+              <div class="imagen-despues" id="imagenDespues">
+                <img src="Imagenes/parqueoN.png" alt="Parqueo despues de la mejora" />
+              </div>
+
+              <div
+                class="control-comparador"
+                id="controlComparador"
+                role="slider"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+                aria-label="Comparador antes y despues"
+              >
+                <i class="bx bx-move-horizontal"></i>
+              </div>
+            </div>
+
+            <div class="nota-comparador">
+              <i class="bx bx-move-horizontal"></i>
+              <p>Arrastra el control deslizante.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque-tarjetas">
+          <div class="encabezado-panel">
+            <p class="subtitulo-seccion">Productos individuales</p>
+            <h2 class="titulo-panel">
+              Soluciones puntuales para cada tipo de intervención.
+            </h2>
+            <p class="texto-panel">
+              Aquí se mantiene la estructura de servicios detallados para que el
+              usuario entienda rápido qué se hace, cómo se aplica y qué incluye
+              cada proceso.
+            </p>
+          </div>
+
+          <div class="rejilla-servicios">
+            <article class="tarjeta-servicio magenta">
+              <div class="cabecera-tarjeta">
+                <div class="icono-servicio">
+                  <img src="Imagenes/martillo.png" alt="Martillo" />
+                </div>
+                <h3>Reparación de Paños</h3>
+              </div>
+              <p>
+                Demolición y reconstrucción de secciones dañadas con concreto de
+                alta resistencia para zonas de tránsito intenso.
+              </p>
+              <ul>
+                <li>Evaluación estructural</li>
+                <li>Demolición controlada</li>
+                <li>Vertido de concreto premium</li>
+                <li>Curado acelerado</li>
+              </ul>
+            </article>
+
+            <article class="tarjeta-servicio cian">
+              <div class="cabecera-tarjeta">
+                <div class="icono-servicio">
+                  <img src="Imagenes/gota.png" alt="Gota" />
+                </div>
+                <h3>Nivelación de Suelos</h3>
+              </div>
+              <p>
+                Eliminación de baches, charcos y desniveles para recuperar el
+                drenaje y mejorar la circulación del parqueo.
+              </p>
+              <ul>
+                <li>Mapeo topográfico</li>
+                <li>Relleno y compactación</li>
+                <li>Sistema de drenaje</li>
+                <li>Acabado liso</li>
+              </ul>
+            </article>
+
+            <article class="tarjeta-servicio dorado">
+              <div class="cabecera-tarjeta">
+                <div class="icono-servicio">
+                  <img src="Imagenes/flecha.png" alt="Flecha" />
+                </div>
+                <h3>Señalización Termoplástica</h3>
+              </div>
+              <p>
+                Pintura de alta durabilidad con tecnología reflectante para
+                líneas, señales, cruces y zonas de seguridad.
+              </p>
+              <ul>
+                <li>Diseño personalizado</li>
+                <li>Pintura termoplástica</li>
+                <li>Microesferas reflectantes</li>
+                <li>Garantía 2 años</li>
+              </ul>
+            </article>
+
+            <article class="tarjeta-servicio azul">
+              <div class="cabecera-tarjeta">
+                <div class="icono-servicio">
+                  <img src="Imagenes/pluma.png" alt="Pluma" />
+                </div>
+                <h3>Diseño de Flujo</h3>
+              </div>
+              <p>
+                Optimización de circulación peatonal y vehicular para lograr
+                espacios más claros, seguros y visualmente ordenados.
+              </p>
+              <ul>
+                <li>Análisis de tráfico</li>
+                <li>Simulación 3D</li>
+                <li>Señalética direccional</li>
+                <li>Zonas seguras</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-cta">
+          <p class="subtitulo-seccion">Atención personalizada</p>
+          <h2>¿Necesitas un servicio específico?</h2>
+          <p>
+            Podemos preparar una propuesta según el estado de tu parqueo, el
+            flujo diario y el nivel de renovación que necesite el proyecto.
+          </p>
+          <a href="diagnostico.html" class="boton-cta">
+            Solicitar diagnóstico
+            <i class="bx bx-right-arrow-alt"></i>
+          </a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer" id="contacto">
+      <div class="contenedor-footer">
+        <div class="marca-footer">
+          <a href="index.html" class="logo">Zona<span>Park</span></a>
+          <p>
+            Soluciones modernas para transformar parqueos en espacios mas
+            limpios, visibles y funcionales.
+          </p>
+        </div>
+
+        <div class="enlaces-footer">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="planes.html">Planes</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+          </ul>
+        </div>
+
+        <div class="contacto-footer">
+          <h4>Contacto</h4>
+          <p>Email: contacto@zonapark.com</p>
+          <p>Tel: +1 849-229-4253</p>
+          <p>Ubicacion: Santo Domingo, Republica Dominicana</p>
+        </div>
+      </div>
+
+      <div class="pie-footer">
+        <p>&copy; 2026 ZonaPark. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    
+
+    <script>
+      const controlComparador = document.getElementById("controlComparador");
+      const imagenDespues = document.getElementById("imagenDespues");
+      const comparador = document.getElementById("comparador");
+      let arrastrando = false;
+
+      function actualizarComparador(clientX) {
+        const rect = comparador.getBoundingClientRect();
+        let x = clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+        const porcentaje = (x / rect.width) * 100;
+
+        controlComparador.style.left = porcentaje + "%";
+        controlComparador.setAttribute("aria-valuenow", String(Math.round(porcentaje)));
+        imagenDespues.style.clipPath = `inset(0 ${100 - porcentaje}% 0 0)`;
+      }
+
+      controlComparador.addEventListener("mousedown", () => {
+        arrastrando = true;
+      });
+
+      window.addEventListener("mouseup", () => {
+        arrastrando = false;
+      });
+
+      window.addEventListener("mousemove", (event) => {
+        if (!arrastrando) return;
+        actualizarComparador(event.clientX);
+      });
+
+      controlComparador.addEventListener("touchstart", () => {
+        arrastrando = true;
+      });
+
+      window.addEventListener("touchend", () => {
+        arrastrando = false;
+      });
+
+      window.addEventListener("touchmove", (event) => {
+        if (!arrastrando) return;
+        actualizarComparador(event.touches[0].clientX);
+      });
+    </script>
+    <script src="Script.js"></script>
+  </body>
+
+   <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {},
+      Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"),
+        s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/69bda5eb6bf0301c39b08bf5/1jk6d087s";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+</html>

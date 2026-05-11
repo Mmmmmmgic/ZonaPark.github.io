@@ -1,0 +1,518 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Planes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="controles-menu">
+      <button class="boton-menu" type="button" aria-label="Abrir menu lateral">
+        <i class="bx bx-menu"></i>
+      </button>
+      <button
+        class="boton-fijar"
+        type="button"
+        aria-label="Fijar menu lateral"
+        aria-pressed="false"
+      >
+        <i class="bx bx-pin"></i>
+      </button>
+    </div>
+
+    <aside class="menu-lateral">
+      <div class="marca-menu-lateral">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+        <p>Accesos directos del portal</p>
+      </div>
+
+      <nav class="enlaces-menu-lateral">
+        <a href="planes.html" class="activo"
+          ><i class="bx bx-layer"></i>Planes</a
+        >
+        <a href="contacto.html"><i class="bx bx-phone-call"></i>Contacto</a>
+        <a href="nosotros.html"
+          ><i class="bx bx-buildings"></i>Acerca de nosotros</a
+        >
+      </nav>
+    </aside>
+
+    <div class="fondo-menu-lateral"></div>
+
+    <header class="encabezado-sitio">
+      <nav class="barra-navegacion">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+
+        <ul class="enlaces-navegacion">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="diagnostico.html">Diagnostico</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="pagina-planes">
+      <section class="portada-planes">
+        <div class="encabezado-seccion centrado">
+          <h1>Protege tu inversión con mantenimiento planificado.</h1>
+          <p class="subtitulo-planes">
+            Contratos anuales diseñados para mantener tu parqueo en condiciones
+            óptimas, con mejor control de costos y menos reparaciones de
+            emergencia.
+          </p>
+        </div>
+
+        <div class="rejilla-planes">
+          <article class="tarjeta-plan">
+            <div class="icono-plan"><i class="bx bx-shield"></i></div>
+            <h2>Plan Básico</h2>
+            <p class="texto-plan">Para mantenimiento esporádico.</p>
+            <div class="fila-precio">
+              <span class="precio">$299</span>
+              <span class="periodo">/año</span>
+            </div>
+            <p class="nota-plan">
+              Ideal para parqueos de bajo tráfico que necesitan mantenimiento
+              anual.
+            </p>
+            <ul class="lista-plan">
+              <li>1 visita de inspeccion anual</li>
+              <li>Reparacion de hasta 5 m2 de paños</li>
+              <li>Retoque de pintura en zonas críticas</li>
+              <li>Reporte fotográfico digital</li>
+              <li>Garantía de 1 año</li>
+            </ul>
+            <button
+              class="boton-borde boton-contratar"
+              type="button"
+              data-plan="Plan Basico"
+            >
+              Contratar plan
+            </button>
+          </article>
+
+          <article class="tarjeta-plan destacado">
+            <div class="etiqueta-destacada">Más popular</div>
+            <div class="icono-plan brillo"><i class="bx bx-star"></i></div>
+            <h2>Plan Profesional</h2>
+            <p class="texto-plan">Recomendado para instituciones.</p>
+            <div class="fila-precio">
+              <span class="precio">$799</span>
+              <span class="periodo">/año</span>
+            </div>
+            <p class="nota-plan">
+              La opcion mas equilibrada para escuelas, oficinas y centros
+              comerciales.
+            </p>
+            <ul class="lista-plan acento">
+              <li>2 visitas de inspeccion semestral</li>
+              <li>Reparacion de hasta 20 m2 de paños</li>
+              <li>Repintado completo anual</li>
+              <li>Nivelación de baches emergentes</li>
+              <li>Sistema de drenaje preventivo</li>
+              <li>Reporte trimestral con fotos</li>
+              <li>Garantia de 2 años</li>
+              <li>Soporte prioritario</li>
+            </ul>
+            <button
+              class="boton-degradado boton-contratar"
+              type="button"
+              data-plan="Plan Profesional"
+            >
+              Contratar plan
+            </button>
+          </article>
+
+          <article class="tarjeta-plan">
+            <div class="icono-plan"><i class="bx bx-diamond"></i></div>
+            <h2>Plan Premium</h2>
+            <p class="texto-plan">Mantenimiento integral total.</p>
+            <div class="fila-precio">
+              <span class="precio">$1,499</span>
+              <span class="periodo">/año</span>
+            </div>
+            <p class="nota-plan">
+              Solucion completa para complejos institucionales y corporativos.
+            </p>
+            <ul class="lista-plan">
+              <li>4 visitas de inspeccion trimestral</li>
+              <li>Reparacion ilimitada de paños</li>
+              <li>Repintado completo 2 veces al año</li>
+              <li>Nivelacion y sellado preventivo</li>
+              <li>Limpieza profesional mensual</li>
+              <li>Sistema de monitoreo digital</li>
+              <li>Dashboard de proyecto en tiempo real</li>
+              <li>Garantia de 3 años</li>
+              <li>Atencion 24/7</li>
+              <li>Descuento 15% en servicios extra</li>
+            </ul>
+            <button
+              class="boton-borde boton-contratar"
+              type="button"
+              data-plan="Plan Premium"
+            >
+              Contratar plan
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="beneficios-planes" id="nosotros">
+        <div class="encabezado-seccion centrado">
+          <p class="eyebrow">Por qué un plan</p>
+          <h2>Los beneficios superan ampliamente la inversion.</h2>
+        </div>
+
+        <div class="rejilla-beneficios plan-rejilla-beneficios">
+          <article class="tarjeta-beneficio">
+            <div class="icono-beneficio"><i class="bx bx-calendar"></i></div>
+            <h3>Inspecciones programadas</h3>
+            <p>
+              Evita deterioros costosos con revisiones preventivas
+              calendarizadas.
+            </p>
+          </article>
+          <article class="tarjeta-beneficio">
+            <div class="icono-beneficio"><i class="bx bx-shield-quarter"></i></div>
+            <h3>Garantía extendida</h3>
+            <p>
+              Más protección en materiales y mano de obra durante todo el
+              contrato.
+            </p>
+          </article>
+          <article class="tarjeta-beneficio">
+            <div class="icono-beneficio"><i class="bx bx-bolt-circle"></i></div>
+            <h3>Respuesta rápida</h3>
+            <p>
+              Atención prioritaria ante incidencias para evitar interrupciones.
+            </p>
+          </article>
+          <article class="tarjeta-beneficio">
+            <div class="icono-beneficio"><i class="bx bx-medal"></i></div>
+            <h3>Certificacion oficial</h3>
+            <p>
+              Documentación útil para auditorías, inspecciones y normativas.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="seccion-comparacion">
+        <div class="encabezado-seccion centrado">
+          <p class="eyebrow">Comparación detallada</p>
+          <h2>Elige el plan según el nivel de cobertura que necesitas.</h2>
+        </div>
+
+        <div class="tabla-comparacion">
+          <div class="fila-comparacion encabezado-comparacion">
+            <div>Característica</div>
+            <div>Básico</div>
+            <div class="columna-destacada">Profesional</div>
+            <div>Premium</div>
+          </div>
+          <div class="fila-comparacion">
+            <div>Visitas anuales</div>
+            <div>1</div>
+            <div class="columna-destacada">2</div>
+            <div>4</div>
+          </div>
+          <div class="fila-comparacion">
+            <div>Reparación de paños</div>
+            <div>5 m2</div>
+            <div class="columna-destacada">20 m2</div>
+            <div>Ilimitado</div>
+          </div>
+          <div class="fila-comparacion">
+            <div>Repintado</div>
+            <div>Retoque</div>
+            <div class="columna-destacada">1x año</div>
+            <div>2x año</div>
+          </div>
+          <div class="fila-comparacion">
+            <div>Garantía</div>
+            <div>1 año</div>
+            <div class="columna-destacada">2 años</div>
+            <div>3 años</div>
+          </div>
+          <div class="fila-comparacion">
+            <div>Dashboard digital</div>
+            <div><i class="bx bx-x icono-x"></i></div>
+            <div class="columna-destacada">
+              <i class="bx bx-x icono-x"></i>
+            </div>
+            <div><i class="bx bx-check icono-check"></i></div>
+          </div>
+          <div class="fila-comparacion">
+            <div>Soporte 24/7</div>
+            <div><i class="bx bx-x icono-x"></i></div>
+            <div class="columna-destacada">
+              <i class="bx bx-x icono-x"></i>
+            </div>
+            <div><i class="bx bx-check icono-check"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion-preguntas">
+        <div class="encabezado-seccion centrado">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Respuestas rápidas antes de contratar.</h2>
+        </div>
+
+        <div class="lista-preguntas">
+          <article class="item-pregunta activo">
+            <button class="pregunta-boton" type="button">
+              <span>¿Puedo cambiar de plan durante el año?</span>
+              <i class="bx bx-plus"></i>
+            </button>
+            <div class="respuesta-pregunta">
+              <p>
+                Sí. Puedes hacer upgrade en cualquier momento y se distribuye el
+                costo según los meses restantes del contrato.
+              </p>
+            </div>
+          </article>
+
+          <article class="item-pregunta">
+            <button class="pregunta-boton" type="button">
+              <span>¿Qué pasa si necesito reparaciones extras?</span>
+              <i class="bx bx-plus"></i>
+            </button>
+            <div class="respuesta-pregunta">
+              <p>
+                Los suscriptores reciben descuentos preferenciales en servicios
+                adicionales no incluidos en el plan.
+              </p>
+            </div>
+          </article>
+
+          <article class="item-pregunta">
+            <button class="pregunta-boton" type="button">
+              <span>¿Los planes incluyen materiales?</span>
+              <i class="bx bx-plus"></i>
+            </button>
+            <div class="respuesta-pregunta">
+              <p>
+                Si, los materiales base del mantenimiento preventivo estan
+                incluidos segun la cobertura del plan contratado.
+              </p>
+            </div>
+          </article>
+
+          <article class="item-pregunta">
+            <button class="pregunta-boton" type="button">
+              <span>¿Puedo cancelar mi plan?</span>
+              <i class="bx bx-plus"></i>
+            </button>
+            <div class="respuesta-pregunta">
+              <p>
+                Los planes son anuales y contemplan condiciones de cancelación
+                definidas en el contrato, con salida sin penalización despues de
+                un periodo minimo.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel-llamado" id="contacto">
+        <div class="encabezado-seccion centrado">
+          <p class="eyebrow">Siguiente paso</p>
+          <h2>Listo para proteger tu parqueo con un plan serio?</h2>
+          <p class="subtitulo-planes">
+            Más de 89 instituciones confían en nuestra metodología de
+            mantenimiento preventivo.
+          </p>
+        </div>
+
+        <div class="acciones-llamado acciones-centradas">
+          <button
+            class="boton-degradado boton-contratar"
+            type="button"
+            data-plan="Asesoria personalizada"
+          >
+            Solicitar cotizacion
+          </button>
+          <button
+            class="boton-borde oscuro boton-contratar"
+            type="button"
+            data-plan="Consulta con asesor"
+          >
+            Hablar con un asesor
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-contacto" id="modalContacto" aria-hidden="true">
+      <div class="fondo-modal-contacto"></div>
+      <div
+        class="panel-modal-contacto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalContacto"
+      >
+        <button
+          class="cerrar-modal"
+          type="button"
+          aria-label="Cerrar formulario"
+        >
+          <i class="bx bx-x"></i>
+        </button>
+
+        <div class="contenido-modal">
+          <div class="vista-formulario">
+            <p class="eyebrow">Solicitud de plan</p>
+            <h2 id="tituloModalContacto">
+              Completa tus datos y te contactaremos pronto.
+            </h2>
+            <p class="subtitulo-planes">
+              Cuentanos un poco sobre tu empresa y el plan que te interesa.
+            </p>
+
+            <form
+              class="formulario-contacto"
+              id="formularioPlan"
+              action="https://formspree.io/f/xdayejpp"
+              method="POST"
+            >
+              <div class="form-grid">
+                <label>
+                  Nombre de la empresa
+                  <input type="text" name="empresa" required />
+                </label>
+                <label>
+                  Persona de contacto
+                  <input type="text" name="contacto" required />
+                </label>
+                <label>
+                  Correo electronico
+                  <input type="email" name="email" required />
+                </label>
+                <label>
+                  Telefono
+                  <input type="tel" name="telefono" required />
+                </label>
+              </div>
+
+              <label>
+                Plan seleccionado
+                <input
+                  type="text"
+                  name="plan"
+                  id="campoPlanSeleccionado"
+                  readonly
+                />
+              </label>
+
+              <label>
+                Comentarios adicionales
+                <textarea
+                  name="message"
+                  rows="4"
+                  placeholder="Ejemplo: cantidad de parqueos, ubicacion, necesidad principal..."
+                ></textarea>
+              </label>
+
+              <p class="estado-formulario" id="estadoFormulario" aria-live="polite"></p>
+
+              <div class="acciones-llamado acciones-centradas">
+                <button
+                  type="submit"
+                  class="boton-degradado"
+                  id="botonEnviarPlan"
+                >
+                  Enviar solicitud
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="vista-exito" hidden>
+            <div class="animacion-exito">
+              <span class="aro-exito"></span>
+              <i class="bx bx-check"></i>
+            </div>
+            <h2>Solicitud enviada con exito.</h2>
+            <p>
+              Un asesor se contactará contigo pronto para continuar el proceso.
+            </p>
+            <button class="boton-degradado cerrar-exito" type="button">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="contenedor-footer">
+        <div class="marca-footer">
+          <a href="index.html" class="logo">Zona<span>Park</span></a>
+          <p>
+            Mantenimiento preventivo, control visual y soluciones duraderas para
+            espacios de estacionamiento.
+          </p>
+        </div>
+
+        <div class="enlaces-footer">
+          <h4>Navegacion</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="planes.html">Planes</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+          </ul>
+        </div>
+
+        <div class="contacto-footer">
+          <h4>Contacto</h4>
+          <p>Email: contacto@zonapark.com</p>
+          <p>Tel: +1 849-229-4253</p>
+          <p>Ubicacion: Santo Domingo, Republica Dominicana</p>
+        </div>
+      </div>
+
+      <div class="pie-footer">
+        <p>&copy; 2026 ZonaPark. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="Script.js"></script>
+  </body>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {},
+      Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"),
+        s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/69bda5eb6bf0301c39b08bf5/1jk6d087s";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+</html>
+
+
+
+

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Proyectos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="sistema-interno.css" />
+  </head>
+  <body data-page="proyectos">
+    <div class="sistema-empleados">
+      <aside class="barra-lateral">
+        <div class="marca-sistema">
+          <a href="index.html">Zona<span>Park</span></a>
+          <p>Sistema interno de operaciones</p>
+        </div>
+        <nav class="menu-sistema">
+          <a href="empleados.html"><i class="bx bx-home-alt-2"></i>Resumen</a>
+          <a href="clientes.html"><i class="bx bx-user-plus"></i>Clientes</a>
+          <a href="proyectos-admin.html" class="activo"><i class="bx bx-briefcase-alt-2"></i>Proyectos</a>
+          <a href="seguimiento-admin.html"><i class="bx bx-list-check"></i>Seguimiento</a>
+          <a href="galeria-admin.html"><i class="bx bx-image-add"></i>Galería</a>
+          <a href="servicios-admin.html"><i class="bx bx-wrench"></i>Servicios</a>
+          <a href="notificaciones-admin.html"><i class="bx bx-bell"></i>Notificaciones</a>
+          <a href="proyectos.html"><i class="bx bx-user-circle"></i>Zona cliente</a>
+          <a href="index.html"><i class="bx bx-left-arrow-alt"></i>Volver al portal</a>
+        </nav>
+      </aside>
+
+      <main class="contenido-sistema">
+        <section class="barra-superior">
+          <div>
+            <h1>Proyectos</h1>
+            <p>Registro base de clientes, proyecto, servicio y visibilidad a zona cliente.</p>
+          </div>
+          <div class="acciones-superiores">
+            <span class="etiqueta">Registro activo</span>
+          </div>
+        </section>
+
+        <section class="rejilla-principal" style="margin-top: 20px;">
+          <div class="columna">
+            <section class="panel">
+              <div class="cabecera-panel">
+                <div>
+                  <h2>Nuevo registro</h2>
+                  <p>Desde aquí se crea el cliente, contrato y proyecto visibles luego en zona cliente.</p>
+                </div>
+                <span class="etiqueta">Conectado</span>
+              </div>
+
+              <form class="formulario" id="formularioProyectoAdmin">
+                <div class="campo">
+                  <label for="clientFullName">Nombre del cliente</label>
+                  <input id="clientFullName" name="clientFullName" type="text" required />
+                </div>
+                <div class="campo">
+                  <label for="clientEmail">Correo del cliente</label>
+                  <input id="clientEmail" name="clientEmail" type="email" required />
+                </div>
+                <div class="campo">
+                  <label for="clientPhone">Teléfono del cliente</label>
+                  <input id="clientPhone" name="clientPhone" type="text" />
+                </div>
+                <div class="campo">
+                  <label for="companyName">Empresa</label>
+                  <input id="companyName" name="companyName" type="text" />
+                </div>
+                <div class="campo">
+                  <label for="companyEmail">Correo de empresa</label>
+                  <input id="companyEmail" name="companyEmail" type="email" />
+                </div>
+                <div class="campo">
+                  <label for="companyPhone">Teléfono de empresa</label>
+                  <input id="companyPhone" name="companyPhone" type="text" />
+                </div>
+                <div class="campo amplio">
+                  <label for="companyAddress">Dirección de empresa</label>
+                  <input id="companyAddress" name="companyAddress" type="text" />
+                </div>
+                <div class="campo">
+                  <label for="projectName">Nombre del proyecto</label>
+                  <input id="projectName" name="projectName" type="text" required />
+                </div>
+                <div class="campo">
+                  <label for="projectCode">Código del proyecto</label>
+                  <input id="projectCode" name="projectCode" type="text" required />
+                </div>
+                <div class="campo">
+                  <label for="servicioProyecto">Servicios</label>
+                  <select id="servicioProyecto" name="serviceIds" required></select>
+                </div>
+                <div class="campo">
+                  <label for="planProyecto">Plan</label>
+                  <select id="planProyecto" name="planId"></select>
+                </div>
+                <div class="campo amplio">
+                  <label for="equipoProyecto">Equipo asignado</label>
+                  <select id="equipoProyecto" name="teamKey"></select>
+                </div>
+                <div class="campo">
+                  <label for="projectState">Estado inicial</label>
+                  <select id="projectState" name="projectState">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en_proceso">En proceso</option>
+                    <option value="pausado">Pausado</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="contractType">Tipo de contrato</label>
+                  <select id="contractType" name="contractType">
+                    <option value="servicio">Servicio</option>
+                    <option value="plan">Plan</option>
+                    <option value="mixto">Mixto</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="areaTotal">Área total</label>
+                  <input id="areaTotal" name="areaTotal" type="text" placeholder="850 m²" />
+                </div>
+                <div class="campo">
+                  <label for="startDate">Fecha de inicio</label>
+                  <input id="startDate" name="startDate" type="date" />
+                </div>
+                <div class="campo">
+                  <label for="estimatedEndDate">Fecha estimada de entrega</label>
+                  <input id="estimatedEndDate" name="estimatedEndDate" type="date" />
+                </div>
+                <div class="campo">
+                  <label for="visibleToClient">Visible en zona cliente</label>
+                  <select id="visibleToClient" name="visibleToClient">
+                    <option value="true">Sí</option>
+                    <option value="false">No</option>
+                  </select>
+                </div>
+                <div class="campo amplio">
+                  <label for="projectDescription">Detalles del proyecto</label>
+                  <textarea id="projectDescription" name="projectDescription"></textarea>
+                </div>
+                <div class="campo amplio">
+                  <label for="observations">Observaciones internas</label>
+                  <textarea id="observations" name="observations"></textarea>
+                </div>
+                <div class="acciones-formulario">
+                  <button type="submit" class="boton-principal">Guardar y autorizar</button>
+                  <button type="reset" class="boton-secundario">Limpiar</button>
+                </div>
+                <div class="campo amplio">
+                  <span id="estadoProyectoAdmin" class="etiqueta">Esperando datos</span>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="columna">
+            <section class="panel">
+              <div class="cabecera-panel">
+                <div>
+                  <h2>Tabla de proyectos</h2>
+                  <p>Se actualiza en cuanto guardes un registro nuevo.</p>
+                </div>
+                <span class="etiqueta">Conectado</span>
+              </div>
+
+              <div class="tabla">
+                <div class="fila encabezado">
+                  <div>Código</div>
+                  <div>Cliente</div>
+                  <div>Servicio</div>
+                  <div>Estado</div>
+                </div>
+              </div>
+
+              <div id="tablaProyectosContenido" class="tabla" hidden></div>
+
+              <div class="panel-vacio" id="vacioProyectos" style="margin-top: 14px;">
+                <div>
+                  <i class="bx bx-briefcase"></i>
+                  <h3>No hay proyectos creados</h3>
+                  <p>
+                    El primer proyecto aparecerá aquí apenas completes y guardes el formulario.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="sistema-interno.js"></script>
+  </body>
+</html>

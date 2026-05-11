@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Acerca de Nosotros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .pagina-nosotros {
+        width: var(--content-width);
+        margin: 0 auto;
+        padding: 54px 0 96px;
+      }
+
+      .hero-nosotros {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+        gap: 30px;
+        align-items: stretch;
+      }
+
+      .panel-hero,
+      .panel-historia,
+      .panel-metrica,
+      .panel-valor,
+      .tarjeta-equipo,
+      .franja-cierre {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: linear-gradient(
+          180deg,
+          rgba(17, 27, 38, 0.96),
+          rgba(10, 17, 24, 0.96)
+        );
+        box-shadow: var(--shadow);
+      }
+
+      .panel-hero {
+        padding: 38px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .panel-hero::before,
+      .panel-historia::before,
+      .franja-cierre::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top left,
+          rgba(200, 159, 61, 0.12),
+          transparent 34%
+        );
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--gold-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .hero-nosotros h1,
+      .titulo-seccion h2,
+      .cabecera-equipo h2,
+      .franja-cierre h2 {
+        margin: 0;
+        letter-spacing: -0.05em;
+        line-height: 0.94;
+      }
+
+      .hero-nosotros h1 {
+        font-size: clamp(3rem, 5vw, 5.5rem);
+        max-width: 11ch;
+      }
+
+      .hero-nosotros p,
+      .titulo-seccion p,
+      .texto-historia,
+      .detalle-metrica p,
+      .panel-valor p,
+      .descripcion-rol,
+      .franja-cierre p {
+        color: var(--text-soft);
+        line-height: 1.78;
+      }
+
+      .resumen-hero {
+        margin-top: 20px;
+        max-width: 640px;
+        font-size: 1.05rem;
+      }
+
+      .hero-cifras {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 30px;
+      }
+
+      .panel-metrica {
+        padding: 18px;
+      }
+
+      .panel-metrica span {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--gold-soft);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .panel-metrica strong {
+        display: block;
+        font-size: clamp(1.8rem, 3vw, 2.7rem);
+      }
+
+      .hero-visual {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 18px;
+      }
+
+      .collage-nosotros {
+        min-height: 100%;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 16px;
+      }
+
+      .bloque-imagen-principal,
+      .columna-secundaria img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .columna-secundaria {
+        display: grid;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .nota-flotante {
+        padding: 18px 20px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .nota-flotante i {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        color: var(--gold-soft);
+        background: rgba(18, 61, 99, 0.38);
+        font-size: 1.3rem;
+      }
+
+      .nota-flotante strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .seccion-nosotros {
+        margin-top: 34px;
+      }
+
+      .titulo-seccion,
+      .cabecera-equipo {
+        max-width: 860px;
+        margin: 0 auto 28px;
+        text-align: center;
+      }
+
+      .titulo-seccion h2,
+      .cabecera-equipo h2,
+      .franja-cierre h2 {
+        font-size: clamp(2.5rem, 4.4vw, 4.4rem);
+      }
+
+      .grid-historia {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .panel-historia {
+        position: relative;
+        padding: 34px;
+        overflow: hidden;
+        height: 100%;
+      }
+
+      .panel-vision {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .linea-historia {
+        margin-top: 24px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .hito {
+        position: relative;
+        padding-left: 28px;
+      }
+
+      .hito::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        bottom: -18px;
+        width: 1px;
+        background: linear-gradient(
+          180deg,
+          rgba(200, 159, 61, 0.7),
+          rgba(31, 91, 143, 0.2)
+        );
+      }
+
+      .hito:last-child::before {
+        display: none;
+      }
+
+      .hito::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: var(--gold-main);
+        box-shadow: 0 0 0 7px rgba(200, 159, 61, 0.12);
+      }
+
+      .etiqueta-hito {
+        display: inline-block;
+        margin-bottom: 8px;
+        color: var(--gold-soft);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .hito h3,
+      .panel-valor h3,
+      .encabezado-rol h3 {
+        margin: 0 0 8px;
+        font-size: clamp(1.45rem, 2vw, 2rem);
+      }
+
+      .panel-historia img {
+        width: 100%;
+        height: 240px;
+        margin-top: 24px;
+        object-fit: cover;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .panel-vision img {
+        flex: 1 1 auto;
+        min-height: 420px;
+        height: auto;
+        margin-top: auto;
+      }
+
+      .rejilla-valores {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .panel-valor {
+        padding: 28px;
+        transition: transform 0.32s ease, border-color 0.32s ease,
+          background 0.32s ease;
+      }
+
+      .panel-valor:hover {
+        transform: translateY(-6px);
+        border-color: rgba(200, 159, 61, 0.28);
+        background: linear-gradient(
+          180deg,
+          rgba(20, 32, 46, 0.98),
+          rgba(10, 17, 24, 0.98)
+        );
+      }
+
+      .icono-valor {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        color: var(--gold-soft);
+        font-size: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(18, 61, 99, 0.72),
+          rgba(200, 159, 61, 0.2)
+        );
+      }
+
+      .equipo-dinamico {
+        display: grid;
+        gap: 22px;
+      }
+
+      .tarjeta-equipo {
+        display: grid;
+        grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+        gap: 0;
+        overflow: hidden;
+        transition: transform 0.34s ease, border-color 0.34s ease,
+          box-shadow 0.34s ease;
+      }
+
+      .tarjeta-equipo:hover {
+        transform: translateY(-6px);
+        border-color: rgba(200, 159, 61, 0.26);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+      }
+
+      .tarjeta-equipo.invertida {
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+      }
+
+      .foto-rol img {
+        width: 100%;
+        height: 100%;
+        min-height: 350px;
+        object-fit: cover;
+      }
+
+      .contenido-rol {
+        padding: 30px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          rgba(14, 23, 33, 0.98),
+          rgba(11, 19, 27, 0.98)
+        );
+      }
+
+      .contenido-rol::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top right,
+          rgba(31, 91, 143, 0.18),
+          transparent 36%
+        );
+        pointer-events: none;
+      }
+
+      .encabezado-rol {
+        position: relative;
+        z-index: 1;
+      }
+
+      .etiqueta-rol {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: var(--gold-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.76rem;
+      }
+
+      .etiqueta-rol::before {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: rgba(200, 159, 61, 0.68);
+      }
+
+      .descripcion-rol {
+        position: relative;
+        z-index: 1;
+        margin: 16px 0 0;
+        font-size: 1rem;
+      }
+
+      .lista-aportes {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .lista-aportes span {
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(18, 61, 99, 0.2);
+        border: 1px solid rgba(102, 138, 173, 0.18);
+        color: var(--text-main);
+        font-size: 0.95rem;
+      }
+
+      .franja-cierre {
+        margin-top: 34px;
+        padding: 40px 36px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .acciones-cierre {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .boton-accion,
+      .boton-secundario {
+        min-width: 230px;
+        padding: 15px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: transform 0.25s ease, border-color 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .boton-accion {
+        color: #09111a;
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold-main));
+      }
+
+      .boton-secundario {
+        color: var(--text-main);
+        border: 1px solid rgba(200, 159, 61, 0.28);
+        background: rgba(18, 61, 99, 0.16);
+      }
+
+      .boton-accion:hover,
+      .boton-secundario:hover {
+        transform: translateY(-2px);
+      }
+
+      [data-revelar] {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+
+      [data-revelar].visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1080px) {
+        .hero-nosotros,
+        .grid-historia,
+        .tarjeta-equipo,
+        .tarjeta-equipo.invertida {
+          grid-template-columns: 1fr;
+        }
+
+        .tarjeta-equipo.invertida .foto-rol {
+          order: -1;
+        }
+
+        .rejilla-valores,
+        .hero-cifras {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .pagina-nosotros {
+          padding-top: 42px;
+        }
+
+        .panel-hero,
+        .panel-historia,
+        .panel-valor,
+        .contenido-rol,
+        .franja-cierre,
+        .panel-metrica {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+
+        .hero-cifras,
+        .rejilla-valores,
+        .lista-aportes {
+          grid-template-columns: 1fr;
+        }
+
+        .collage-nosotros {
+          grid-template-columns: 1fr;
+        }
+
+        .bloque-imagen-principal {
+          min-height: 320px;
+        }
+
+        .foto-rol img {
+          min-height: 290px;
+        }
+
+        .acciones-cierre {
+          flex-direction: column;
+        }
+
+        .boton-accion,
+        .boton-secundario {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controles-menu">
+      <button class="boton-menu" type="button" aria-label="Abrir menu lateral">
+        <i class="bx bx-menu"></i>
+      </button>
+      <button
+        class="boton-fijar"
+        type="button"
+        aria-label="Fijar menu lateral"
+        aria-pressed="false"
+      >
+        <i class="bx bx-pin"></i>
+      </button>
+    </div>
+
+    <aside class="menu-lateral">
+      <div class="marca-menu-lateral">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+        <p>Accesos directos del portal</p>
+      </div>
+
+      <nav class="enlaces-menu-lateral">
+        <a href="planes.html"><i class="bx bx-layer"></i>Planes</a>
+        <a href="contacto.html"><i class="bx bx-phone-call"></i>Contacto</a>
+        <a href="nosotros.html" class="activo"
+          ><i class="bx bx-buildings"></i>Acerca de nosotros</a
+        >
+      </nav>
+    </aside>
+
+    <div class="fondo-menu-lateral"></div>
+
+    <header class="encabezado-sitio">
+      <nav class="barra-navegacion">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+
+        <ul class="enlaces-navegacion">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="diagnostico.html">Diagnostico</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="pagina-nosotros">
+      <section class="hero-nosotros">
+        <article class="panel-hero" data-revelar>
+          <p class="eyebrow">Acerca de nosotros</p>
+          <h1>El equipo que convierte parqueos comunes en espacios memorables.</h1>
+          <p class="resumen-hero">
+            ZonaPark nace con una idea simple: un parqueo bien intervenido no
+            solo organiza vehículos, también mejora la primera impresión,
+            reduce riesgos, facilita el flujo y eleva la percepción completa de
+            un proyecto. Desde entonces hemos reunido un equipo que mezcla
+            criterio técnico, orden operativo y sensibilidad visual para
+            entregar resultados que se notan todos los días.
+          </p>
+
+          <div class="hero-cifras">
+            <div class="panel-metrica">
+              <span>Trayectoria</span>
+              <strong>+7 años</strong>
+              <p>Desarrollando soluciones para espacios de alto tránsito.</p>
+            </div>
+            <div class="panel-metrica">
+              <span>Intervenciones</span>
+              <strong>140+</strong>
+              <p>Proyectos acompañados desde diagnóstico hasta entrega final.</p>
+            </div>
+            <div class="panel-metrica">
+              <span>Equipo</span>
+              <strong>6 áreas</strong>
+              <p>Coordinación, ventas, atención, planificación y supervisión.</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="hero-visual" data-revelar>
+          <div class="panel-hero collage-nosotros">
+            <img
+              class="bloque-imagen-principal"
+              src="Imagenes/Dar la mano.jpg"
+              alt="Proyecto de ZonaPark"
+            />
+            <div class="columna-secundaria">
+              <img
+                src="Imagenes/trabajadores.jpg"
+                alt="Trabajo de señalización"
+              />
+              <img
+                src="Imagenes/Parqueo bello.jpg"
+                alt="Intervención terminada"
+              />
+            </div>
+          </div>
+
+          <div class="panel-metrica nota-flotante">
+            <i class="bx bx-medal"></i>
+            <div>
+              <strong>Lo que defendemos en cada entrega</strong>
+              <p>
+                Claridad en el proceso, estética consistente, seguridad visible
+                y una ejecución que soporte el uso real del espacio.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion-nosotros">
+        <div class="titulo-seccion" data-revelar>
+          <p class="eyebrow">Nuestra historia</p>
+          <h2>Una empresa creada para profesionalizar espacios que antes se resolvían a medias.</h2>
+          <p>
+            Aquí puedes colocar luego tu historia real. Por ahora dejé una
+            narrativa base que acompaña la imagen del portal y hace que la
+            página se sienta más completa.
+          </p>
+        </div>
+
+        <div class="grid-historia">
+          <article class="panel-historia" data-revelar>
+            <span class="eyebrow">Origen</span>
+            <p class="texto-historia">
+              ZonaPark comenzó atendiendo necesidades puntuales de pintura,
+              marcaje y corrección visual, pero rápidamente detectó que muchos
+              clientes no necesitaban solo “arreglar un detalle”, sino ordenar
+              por completo la experiencia del parqueo. Eso abrió la puerta a un
+              enfoque más integral, donde cada intervención parte de observar el
+              flujo, el desgaste, la imagen del lugar y la forma en que ese
+              espacio acompaña al resto del negocio.
+            </p>
+
+            <div class="linea-historia">
+              <div class="hito">
+                <span class="etiqueta-hito">Primeros pasos</span>
+                <h3>Intervenciones pequeñas con criterio de largo plazo.</h3>
+                <p class="texto-historia">
+                  Los primeros proyectos sirvieron para afinar procesos,
+                  estandarizar acabados y construir una manera propia de
+                  trabajar, enfocada en orden, lectura visual y mantenimiento
+                  preventivo.
+                </p>
+              </div>
+
+              <div class="hito">
+                <span class="etiqueta-hito">Consolidación</span>
+                <h3>Más servicios, mejor coordinación y una propuesta clara.</h3>
+                <p class="texto-historia">
+                  Con el tiempo se integraron perfiles complementarios para
+                  cubrir atención al cliente, ventas, planificación, ejecución y
+                  seguimiento. Así la empresa dejó de ser solo un proveedor y se
+                  convirtió en un socio operativo.
+                </p>
+              </div>
+
+              <div class="hito">
+                <span class="etiqueta-hito">Hoy</span>
+                <h3>Un equipo que busca resultados duraderos y presentables.</h3>
+                <p class="texto-historia">
+                  Actualmente ZonaPark trabaja con una visión más madura:
+                  entregar soluciones funcionales que resistan el uso diario y
+                  al mismo tiempo eleven la imagen del espacio.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-historia panel-vision" data-revelar>
+            <span class="eyebrow">Visión de trabajo</span>
+            <p class="texto-historia">
+              No vemos el parqueo como una zona secundaria. Lo tratamos como una
+              pieza estratégica del proyecto: influye en la seguridad, en la
+              percepción de orden y en la experiencia de quien llega por primera
+              vez. Por eso combinamos decisiones prácticas con criterio visual.
+            </p>
+            <img
+              src="Imagenes/Equipo de trabajo.jpg"
+              alt="Resultado de proyecto ZonaPark"
+            />
+          </article>
+        </div>
+      </section>
+
+      <section class="seccion-nosotros">
+        <div class="titulo-seccion" data-revelar>
+          <p class="eyebrow">Lo que nos define</p>
+          <h2>Una forma de trabajar pensada para dar confianza desde el primer contacto.</h2>
+        </div>
+
+        <div class="rejilla-valores">
+          <article class="panel-valor" data-revelar>
+            <div class="icono-valor"><i class="bx bx-target-lock"></i></div>
+            <h3>Dirección clara</h3>
+            <p>
+              Antes de ejecutar, definimos prioridades, alcance y estándares.
+              Eso evita improvisaciones y hace que cada entrega mantenga una
+              línea coherente.
+            </p>
+          </article>
+
+          <article class="panel-valor" data-revelar>
+            <div class="icono-valor"><i class="bx bx-shield-quarter"></i></div>
+            <h3>Seguridad visible</h3>
+            <p>
+              Nos interesa que el espacio se vea mejor, sí, pero también que se
+              use mejor: accesos más legibles, trayectorias más claras y menos
+              puntos de fricción.
+            </p>
+          </article>
+
+          <article class="panel-valor" data-revelar>
+            <div class="icono-valor"><i class="bx bx-color-fill"></i></div>
+            <h3>Estética funcional</h3>
+            <p>
+              Cuidamos color, contraste, lectura y orden visual para que el
+              resultado no solo funcione, sino que transmita profesionalismo.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="seccion-nosotros">
+        <div class="cabecera-equipo" data-revelar>
+          <p class="eyebrow">Nuestro equipo</p>
+          <h2>Personas reales, responsabilidades claras y una misma obsesión por hacer bien las cosas.</h2>
+          <p>
+            En vez de mostrar al equipo en tarjetas repetidas, aquí cada perfil
+            tiene más protagonismo y contexto para que la sección se sienta más
+            humana y más viva.
+          </p>
+        </div>
+
+        <div class="equipo-dinamico">
+          <article class="tarjeta-equipo" data-revelar>
+            <div class="foto-rol">
+              <img src="Imagenes/Gilbert.jpg" alt="Gilbert" />
+            </div>
+            <div class="contenido-rol">
+              <div class="encabezado-rol">
+                <span class="etiqueta-rol">Dirección general</span>
+                <h3>Gilbert</h3>
+              </div>
+              <p class="descripcion-rol">
+                Gilbert impulsa la visión global de ZonaPark y mantiene alineado
+                el crecimiento comercial con la calidad operativa. Su rol no se
+                limita a tomar decisiones; también sostiene el estándar del
+                servicio, ayuda a priorizar inversiones y acompaña la evolución
+                de la empresa para que cada proyecto tenga estructura,
+                consistencia y una propuesta clara frente al cliente.
+              </p>
+              <div class="lista-aportes">
+                <span>Visión estratégica</span>
+                <span>Relación con clientes clave</span>
+                <span>Decisiones de expansión</span>
+                <span>Criterio de calidad general</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-equipo invertida" data-revelar>
+            <div class="contenido-rol">
+              <div class="encabezado-rol">
+                <span class="etiqueta-rol">Planificación</span>
+                <h3>Esther</h3>
+              </div>
+              <p class="descripcion-rol">
+                Esther organiza tiempos, recursos y prioridades para que los
+                proyectos avancen con ritmo y orden. Su trabajo conecta lo que
+                el cliente necesita con lo que el equipo realmente puede
+                ejecutar en cada fase, evitando vacíos de coordinación y
+                asegurando que materiales, agenda y seguimiento estén siempre en
+                sintonía.
+              </p>
+              <div class="lista-aportes">
+                <span>Coordinación de agenda</span>
+                <span>Orden de prioridades</span>
+                <span>Seguimiento de materiales</span>
+                <span>Control de avances</span>
+              </div>
+            </div>
+            <div class="foto-rol">
+              <img src="Imagenes/Esther.jpg" alt="Esther" />
+            </div>
+          </article>
+
+          <article class="tarjeta-equipo" data-revelar>
+            <div class="foto-rol">
+              <img src="Imagenes/Eliwander.jpg" alt="Eliwander" />
+            </div>
+            <div class="contenido-rol">
+              <div class="encabezado-rol">
+                <span class="etiqueta-rol">Supervisión técnica</span>
+                <h3>Eliwander Sandobal</h3>
+              </div>
+              <p class="descripcion-rol">
+                Eliwander traduce la planificación en ejecución concreta. Está
+                pendiente de detalles técnicos, revisión de superficie,
+                necesidades del sitio y control del trabajo en campo. Su mirada
+                es clave para que la solución propuesta no se quede en el papel,
+                sino que funcione correctamente bajo las condiciones reales de
+                uso del espacio.
+              </p>
+              <div class="lista-aportes">
+                <span>Revisión de condiciones</span>
+                <span>Control de ejecución</span>
+                <span>Validación técnica</span>
+                <span>Solución en campo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-equipo invertida" data-revelar>
+            <div class="contenido-rol">
+              <div class="encabezado-rol">
+                <span class="etiqueta-rol">Coordinación visual</span>
+                <h3>Lesly</h3>
+              </div>
+              <p class="descripcion-rol">
+                Lesly cuida que el resultado final conserve claridad, limpieza y
+                coherencia visual. Su aporte es fundamental para que cada
+                intervención se vea intencional, bien presentada y alineada con
+                la identidad del proyecto. Ayuda a detectar ajustes que elevan
+                mucho la percepción final aunque parezcan pequeños.
+              </p>
+              <div class="lista-aportes">
+                <span>Lectura visual del espacio</span>
+                <span>Control de acabados</span>
+                <span>Consistencia estética</span>
+                <span>Detalle de presentación</span>
+              </div>
+            </div>
+            <div class="foto-rol">
+              <img src="Imagenes/Lesly.jpg" alt="Lesly" />
+            </div>
+          </article>
+
+          <article class="tarjeta-equipo" data-revelar>
+            <div class="foto-rol">
+              <img src="Imagenes/Sara.jpg" alt="Sara" />
+            </div>
+            <div class="contenido-rol">
+              <div class="encabezado-rol">
+                <span class="etiqueta-rol">Atención al cliente</span>
+                <h3>Sara</h3>
+              </div>
+              <p class="descripcion-rol">
+                Sara acompaña al cliente durante el proceso y ayuda a mantener
+                la comunicación clara, cercana y ordenada. Su rol es importante
+                porque convierte dudas en decisiones más simples, facilita el
+                seguimiento y hace que la experiencia del servicio se sienta
+                acompañada de principio a fin.
+              </p>
+              <div class="lista-aportes">
+                <span>Comunicación continua</span>
+                <span>Gestión de consultas</span>
+                <span>Seguimiento cercano</span>
+                <span>Experiencia del cliente</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-equipo invertida" data-revelar>
+            <div class="contenido-rol">
+              <div class="encabezado-rol">
+                <span class="etiqueta-rol">Ventas y desarrollo</span>
+                <h3>Mitchelson</h3>
+              </div>
+              <p class="descripcion-rol">
+                Mitchelson se enfoca en abrir oportunidades, entender el tipo de
+                cliente y traducir necesidades en propuestas viables. Su trabajo
+                no es solo vender: también ayuda a construir confianza, a
+                detectar el enfoque correcto para cada caso y a encaminar nuevas
+                relaciones hacia proyectos sostenibles para ambas partes.
+              </p>
+              <div class="lista-aportes">
+                <span>Prospección comercial</span>
+                <span>Presentación de propuestas</span>
+                <span>Detección de necesidades</span>
+                <span>Desarrollo de relaciones</span>
+              </div>
+            </div>
+            <div class="foto-rol">
+              <img src="Imagenes/Mitchelson.jpg" alt="Mitchelson" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="franja-cierre" data-revelar>
+        <p class="eyebrow">Seguimos construyendo</p>
+        <h2>Cuando tengas la historia real de la empresa, esta página ya tendrá la base visual lista para soportarla.</h2>
+        <p>
+          Dejé una estructura más rica para que luego solo tengas que sustituir
+          textos, cifras y matices de la historia sin volver a rediseñar toda la
+          página.
+        </p>
+        <div class="acciones-cierre">
+          <a class="boton-accion" href="contacto.html">
+            <i class="bx bx-phone-call"></i>Hablar con el equipo
+          </a>
+          <a class="boton-secundario" href="planes.html">
+            <i class="bx bx-layer"></i>Ver planes de servicio
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacto">
+      <div class="contenedor-footer">
+        <div class="marca-footer">
+          <a href="index.html" class="logo">Zona<span>Park</span></a>
+          <p>
+            Soluciones modernas para transformar parqueos en espacios mas
+            limpios, visibles y funcionales.
+          </p>
+        </div>
+
+        <div class="enlaces-footer">
+          <h4>Navegacion</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="planes.html">Planes</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+          </ul>
+        </div>
+
+        <div class="contacto-footer">
+          <h4>Contacto</h4>
+          <p>Email: contacto@zonapark.com</p>
+          <p>Tel: +1 849-565-3344</p>
+          <p>Ubicacion: Santo Domingo, Republica Dominicana</p>
+        </div>
+      </div>
+
+      <div class="pie-footer">
+        <p>&copy; 2026 ZonaPark. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="Script.js"></script>
+  </body>
+   <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {},
+      Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"),
+        s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/69bda5eb6bf0301c39b08bf5/1jk6d087s";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Seguimiento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="sistema-interno.css" />
+  </head>
+  <body data-page="seguimiento">
+    <div class="sistema-empleados">
+      <aside class="barra-lateral">
+        <div class="marca-sistema">
+          <a href="index.html">Zona<span>Park</span></a>
+          <p>Sistema interno de operaciones</p>
+        </div>
+        <nav class="menu-sistema">
+          <a href="empleados.html"><i class="bx bx-home-alt-2"></i>Resumen</a>
+          <a href="clientes.html"><i class="bx bx-user-plus"></i>Clientes</a>
+          <a href="proyectos-admin.html"><i class="bx bx-briefcase-alt-2"></i>Proyectos</a>
+          <a href="seguimiento-admin.html" class="activo"><i class="bx bx-list-check"></i>Seguimiento</a>
+          <a href="galeria-admin.html"><i class="bx bx-image-add"></i>Galería</a>
+          <a href="servicios-admin.html"><i class="bx bx-wrench"></i>Servicios</a>
+          <a href="notificaciones-admin.html"><i class="bx bx-bell"></i>Notificaciones</a>
+          <a href="proyectos.html"><i class="bx bx-user-circle"></i>Zona cliente</a>
+          <a href="index.html"><i class="bx bx-left-arrow-alt"></i>Volver al portal</a>
+        </nav>
+      </aside>
+
+      <main class="contenido-sistema">
+        <section class="barra-superior">
+          <div>
+            <h1>Seguimiento</h1>
+            <p>Desde aquí se crea la línea de tiempo que luego verá el cliente.</p>
+          </div>
+          <div class="acciones-superiores">
+            <button type="button" class="boton-secundario">Cambiar fase</button>
+            <button type="button" class="boton-principal">Nuevo avance</button>
+          </div>
+        </section>
+
+        <section class="rejilla-principal" style="margin-top: 20px;">
+          <div class="columna">
+            <section class="panel">
+              <div class="cabecera-panel">
+                <div>
+                  <h2>Nueva etapa</h2>
+                  <p>Agrega hitos al timeline del proyecto.</p>
+                </div>
+                <span class="etiqueta">Conectado</span>
+              </div>
+
+              <form class="formulario" id="formularioSeguimientoAdmin">
+                <div class="campo amplio">
+                  <label for="proyectoSeguimiento">Proyecto</label>
+                  <select id="proyectoSeguimiento" name="projectId" data-proyecto-select required></select>
+                </div>
+                <div class="campo">
+                  <label for="tituloSeguimiento">Título</label>
+                  <input id="tituloSeguimiento" name="title" type="text" required />
+                </div>
+                <div class="campo">
+                  <label for="ordenSeguimiento">Orden / Día</label>
+                  <input id="ordenSeguimiento" name="order" type="number" min="1" value="1" />
+                </div>
+                <div class="campo">
+                  <label for="estadoSeguimiento">Estado</label>
+                  <select id="estadoSeguimiento" name="status">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en_proceso">En proceso</option>
+                    <option value="completado">Completado</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="visibleSeguimiento">Visible al cliente</label>
+                  <select id="visibleSeguimiento" name="visibleToClient">
+                    <option value="true">Sí</option>
+                    <option value="false">No</option>
+                  </select>
+                </div>
+                <div class="campo amplio">
+                  <label for="descripcionSeguimiento">Descripción</label>
+                  <textarea id="descripcionSeguimiento" name="description"></textarea>
+                </div>
+                <div class="acciones-formulario">
+                  <button type="submit" class="boton-principal">Guardar etapa</button>
+                  <button type="reset" class="boton-secundario">Limpiar</button>
+                </div>
+                <div class="campo amplio">
+                  <span id="estadoSeguimientoAdmin" class="etiqueta">Esperando datos</span>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="columna">
+            <section class="panel">
+              <div class="cabecera-panel">
+                <div>
+                  <h2>Timeline operativo</h2>
+                  <p>Las fases creadas aquí también alimentarán la zona cliente.</p>
+                </div>
+                <span class="etiqueta">Conectado</span>
+              </div>
+
+              <div class="columnas-flujo">
+                <div class="fase">
+                  <h3>Pendiente</h3>
+                  <div class="fase-lista" id="listaSeguimientoPendiente"></div>
+                </div>
+                <div class="fase">
+                  <h3>En proceso</h3>
+                  <div class="fase-lista" id="listaSeguimientoProceso"></div>
+                </div>
+                <div class="fase">
+                  <h3>Completado</h3>
+                  <div class="fase-lista" id="listaSeguimientoCompletado"></div>
+                </div>
+              </div>
+
+              <div class="panel-vacio" id="vacioSeguimiento" style="margin-top: 14px;">
+                <div>
+                  <i class="bx bx-list-check"></i>
+                  <h3>No hay etapas registradas</h3>
+                  <p>
+                    Cuando guardes la primera fase, aparecerá distribuida según su estado.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="sistema-interno.js"></script>
+  </body>
+</html>

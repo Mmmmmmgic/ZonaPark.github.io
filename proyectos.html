@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Panel del Cliente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .pagina-proyectos {
+        width: var(--content-width);
+        margin: 0 auto;
+        padding: 42px 0 96px;
+      }
+
+      .hero-cliente,
+      .barra-progreso-cliente,
+      .panel-timeline,
+      .panel-galeria,
+      .panel-detalles,
+      .tarjeta-perfil,
+      .tarjeta-resumen,
+      .seccion-detalle-cliente {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: linear-gradient(
+          180deg,
+          rgba(17, 27, 38, 0.96),
+          rgba(10, 17, 24, 0.96)
+        );
+        box-shadow: var(--shadow);
+      }
+
+      .hero-cliente h1,
+      .panel-timeline h2,
+      .panel-galeria h2,
+      .panel-detalles h2,
+      .titulo-vacio h2 {
+        margin: 0;
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--gold-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .hero-cliente p,
+      .texto-vacio,
+      .detalle-linea-tiempo p,
+      .subdetalle-proyecto,
+      .tarjeta-perfil p,
+      .campo-perfil small,
+      .seccion-detalle-cliente p {
+        color: var(--text-soft);
+        line-height: 1.75;
+      }
+
+      .acciones-acceso {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+
+      .panel-acceso {
+        padding: 36px 34px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(circle at top center, rgba(208, 170, 76, 0.08), transparent 30%),
+          linear-gradient(180deg, rgba(20, 33, 49, 0.98), rgba(14, 23, 34, 0.98));
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .panel-acceso h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 4vw, 4.4rem);
+        letter-spacing: -0.05em;
+      }
+
+      .panel-acceso > p {
+        max-width: 640px;
+        margin-inline: auto;
+      }
+
+      #codigoProyectoClienteInput {
+        width: min(360px, 100%);
+      }
+
+      #estadoAccesoCliente {
+        margin-top: 14px;
+        font-size: 0.98rem;
+      }
+
+      .boton-principal-panel,
+      .boton-secundario-panel {
+        min-height: 52px;
+        padding: 14px 20px;
+        border-radius: 16px;
+        border: 1px solid transparent;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .boton-principal-panel {
+        color: #09111a;
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold-main));
+      }
+
+      .boton-secundario-panel {
+        color: var(--text-main);
+        background: rgba(18, 61, 99, 0.18);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-cliente {
+        padding: 34px;
+        display: grid;
+        grid-template-columns: minmax(260px, 0.68fr) minmax(0, 1.32fr);
+        gap: 22px;
+        background:
+          radial-gradient(circle at top right, rgba(208, 170, 76, 0.08), transparent 24%),
+          linear-gradient(180deg, rgba(17, 27, 38, 0.98), rgba(10, 17, 24, 0.98));
+      }
+
+      .tarjeta-perfil {
+        padding: 22px;
+        height: 100%;
+        background: linear-gradient(180deg, rgba(16, 24, 33, 0.96), rgba(11, 17, 24, 0.96));
+      }
+
+      .foto-perfil-cliente {
+        width: 102px;
+        height: 102px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        background: linear-gradient(
+          135deg,
+          rgba(18, 61, 99, 0.42),
+          rgba(200, 159, 61, 0.14)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .foto-perfil-cliente img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .foto-perfil-cliente i {
+        font-size: 2rem;
+        color: var(--gold-soft);
+      }
+
+      .nombre-cliente {
+        margin: 0;
+        font-size: 1.95rem;
+      }
+
+      .chip-estado {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: rgba(20, 143, 109, 0.18);
+        color: #38d39f;
+        font-weight: 700;
+      }
+
+      .campo-perfil {
+        margin-top: 18px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .campo-perfil label {
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      .campo-perfil input {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-main);
+        font: inherit;
+      }
+
+      .campo-perfil input:focus {
+        outline: none;
+        border-color: rgba(200, 159, 61, 0.42);
+        box-shadow: 0 0 0 3px rgba(200, 159, 61, 0.08);
+      }
+
+      .encabezado-proyecto {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .hero-cliente h1 {
+        font-size: clamp(2.8rem, 4vw, 5rem);
+        max-width: 11ch;
+      }
+
+      .codigo-proyecto {
+        display: block;
+        margin-top: 12px;
+        color: var(--text-soft);
+        font-size: 1.06rem;
+      }
+
+      .rejilla-resumen {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .tarjeta-resumen {
+        padding: 18px;
+        background: linear-gradient(180deg, rgba(20, 31, 45, 0.92), rgba(13, 21, 30, 0.92));
+      }
+
+      .tarjeta-resumen i {
+        display: inline-grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 16px;
+        color: var(--gold-soft);
+        background: rgba(18, 61, 99, 0.22);
+        font-size: 1.25rem;
+      }
+
+      .tarjeta-resumen strong {
+        display: block;
+        margin-top: 16px;
+        font-size: 2rem;
+      }
+
+      .tarjeta-resumen span {
+        display: block;
+        margin-top: 8px;
+        color: var(--text-soft);
+      }
+
+      .barra-progreso-cliente {
+        margin-top: 24px;
+        padding: 26px;
+        background: linear-gradient(180deg, rgba(22, 36, 54, 0.98), rgba(17, 28, 42, 0.98));
+      }
+
+      .fila-progreso-superior,
+      .fila-progreso-fechas {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .fila-progreso-superior h2 {
+        margin: 0;
+      }
+
+      .valor-progreso {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--gold-soft);
+      }
+
+      .pista-progreso {
+        margin-top: 22px;
+        height: 14px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .relleno-progreso {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(
+          90deg,
+          rgba(208, 170, 76, 0.96),
+          rgba(78, 164, 255, 0.96) 58%,
+          rgba(18, 61, 99, 0.92)
+        );
+      }
+
+      .fila-progreso-fechas {
+        margin-top: 18px;
+        color: var(--text-soft);
+      }
+
+      .pestanas-proyecto {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .pestana-proyecto {
+        min-height: 48px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        background: rgba(17, 27, 38, 0.76);
+        color: var(--text-soft);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .pestana-proyecto.activa {
+        color: var(--text-main);
+        background: linear-gradient(180deg, rgba(26, 40, 58, 0.96), rgba(19, 31, 45, 0.96));
+        box-shadow: inset 0 0 0 1px rgba(208, 170, 76, 0.16);
+      }
+
+      .vista-proyecto {
+        margin-top: 24px;
+      }
+
+      .vista-proyecto[hidden] {
+        display: none !important;
+      }
+
+      .panel-timeline,
+      .panel-galeria,
+      .panel-detalles {
+        padding: 30px;
+        background: linear-gradient(180deg, rgba(20, 31, 46, 0.98), rgba(15, 24, 35, 0.98));
+      }
+
+      .lista-linea-tiempo {
+        position: relative;
+        margin-top: 28px;
+        display: grid;
+        gap: 22px;
+        padding-left: 48px;
+      }
+
+      .lista-linea-tiempo::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          rgba(208, 170, 76, 0.92),
+          rgba(78, 164, 255, 0.92)
+        );
+      }
+
+      .item-linea-tiempo {
+        position: relative;
+        border-radius: 24px;
+        padding: 22px 24px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(18, 61, 99, 0.16);
+        transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      }
+
+      .item-linea-tiempo:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+      }
+
+      .item-linea-tiempo.completado {
+        border-color: rgba(20, 143, 109, 0.26);
+      }
+
+      .item-linea-tiempo.activo {
+        border-color: rgba(78, 164, 255, 0.28);
+        background: linear-gradient(
+          180deg,
+          rgba(28, 45, 69, 0.94),
+          rgba(22, 35, 53, 0.94)
+        );
+        box-shadow: inset 0 0 0 1px rgba(208, 170, 76, 0.08);
+      }
+
+      .punto-linea-tiempo {
+        position: absolute;
+        left: -48px;
+        top: 24px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        border: 6px solid rgba(20, 143, 109, 0.16);
+        background: #18b981;
+        color: white;
+        font-size: 0.9rem;
+      }
+
+      .item-linea-tiempo.activo .punto-linea-tiempo {
+        border-color: rgba(208, 170, 76, 0.22);
+        background: #d0aa4c;
+        color: #09111a;
+      }
+
+      .item-linea-tiempo.pendiente .punto-linea-tiempo {
+        border-color: rgba(78, 164, 255, 0.16);
+        background: #4ea4ff;
+      }
+
+      .etiqueta-dia {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: rgba(20, 143, 109, 0.18);
+        color: #38d39f;
+        font-weight: 700;
+      }
+
+      .item-linea-tiempo.activo .etiqueta-dia {
+        background: rgba(208, 170, 76, 0.16);
+        color: var(--gold-soft);
+      }
+
+      .cabecera-linea-tiempo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 14px;
+      }
+
+      .cabecera-linea-tiempo h3 {
+        margin: 0;
+        font-size: 2rem;
+      }
+
+      .contador-fotos {
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-main);
+      }
+
+      .estado-linea-tiempo {
+        margin-top: 18px;
+        color: #7fc2ff;
+        font-weight: 700;
+      }
+
+      .rejilla-galeria {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .rejilla-galeria img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+
+      .rejilla-galeria figure {
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .rejilla-galeria figcaption {
+        color: var(--text-soft);
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .rejilla-detalles {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+
+      .seccion-detalle-cliente {
+        padding: 24px;
+        background: rgba(19, 32, 49, 0.78);
+      }
+
+      .seccion-detalle-cliente h3 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.9rem;
+      }
+
+      .lista-datos-cliente,
+      .lista-servicios {
+        margin-top: 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .fila-dato-cliente,
+      .item-servicio {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(18, 61, 99, 0.14);
+      }
+
+      .fila-dato-cliente {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .fila-dato-cliente span {
+        color: var(--text-soft);
+      }
+
+      .fila-dato-cliente strong {
+        text-align: right;
+      }
+
+      .item-servicio {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .estado-servicio {
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        font-weight: 700;
+      }
+
+      .estado-servicio.completado {
+        background: rgba(20, 143, 109, 0.16);
+        color: #38d39f;
+      }
+
+      .estado-servicio.en-progreso {
+        background: rgba(78, 164, 255, 0.14);
+        color: #7fc2ff;
+      }
+
+      .titulo-vacio {
+        text-align: center;
+      }
+
+      .titulo-vacio .texto-vacio {
+        max-width: 620px;
+        margin: 16px auto 0;
+      }
+
+      .panel-vacio-cliente {
+        margin: 28px auto 0;
+        max-width: 720px;
+        padding: 28px 26px;
+        border-radius: var(--radius-lg);
+        border: 1px dashed rgba(208, 170, 76, 0.2);
+        background: rgba(18, 31, 46, 0.72);
+        text-align: center;
+      }
+
+      .panel-vacio-cliente h2 {
+        margin: 0;
+      }
+
+      .panel-vacio-cliente .texto-vacio {
+        margin: 14px auto 0;
+        max-width: 560px;
+      }
+
+      .estado-servicio.pendiente {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-soft);
+      }
+
+      .garantia-cliente {
+        margin-top: 22px;
+      }
+
+      .chips-garantia {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .chips-garantia span {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(18, 61, 99, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .estado-perfil {
+        min-height: 22px;
+        margin: 12px 0 0;
+        color: var(--text-soft);
+      }
+
+      @media (max-width: 1080px) {
+        .hero-cliente,
+        .rejilla-resumen,
+        .rejilla-detalles,
+        .rejilla-galeria {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .pagina-proyectos {
+          padding-top: 42px;
+        }
+
+        .hero-cliente,
+        .barra-progreso-cliente,
+        .panel-timeline,
+        .panel-galeria,
+        .panel-detalles {
+          padding: 22px;
+        }
+
+        .pestanas-proyecto {
+          grid-template-columns: 1fr;
+        }
+
+        .cabecera-linea-tiempo,
+        .fila-dato-cliente,
+        .item-servicio,
+        .encabezado-proyecto,
+        .fila-progreso-superior,
+        .fila-progreso-fechas {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controles-menu">
+      <button class="boton-menu" type="button" aria-label="Abrir menu lateral">
+        <i class="bx bx-menu"></i>
+      </button>
+      <button
+        class="boton-fijar"
+        type="button"
+        aria-label="Fijar menu lateral"
+        aria-pressed="false"
+      >
+        <i class="bx bx-pin"></i>
+      </button>
+    </div>
+
+    <aside class="menu-lateral">
+      <div class="marca-menu-lateral">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+        <p>Accesos directos del portal</p>
+      </div>
+
+      <nav class="enlaces-menu-lateral">
+        <a href="planes.html"><i class="bx bx-layer"></i>Planes</a>
+        <a href="contacto.html"><i class="bx bx-phone-call"></i>Contacto</a>
+        <a href="nosotros.html"
+          ><i class="bx bx-buildings"></i>Acerca de nosotros</a
+        >
+      </nav>
+    </aside>
+
+    <div class="fondo-menu-lateral"></div>
+
+    <header class="encabezado-sitio">
+      <nav class="barra-navegacion">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+
+        <ul class="enlaces-navegacion">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="diagnostico.html">Diagnostico</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="pagina-proyectos">
+      <section class="panel-acceso" id="pantallaAccesoCliente">
+        <p class="eyebrow">Panel del cliente</p>
+        <h1>Carga tu proyecto</h1>
+        <p>Ingresa el codigo de tu proyecto para cargar los avances.</p>
+        <div class="acciones-acceso">
+          <input
+            id="codigoProyectoClienteInput"
+            type="text"
+            placeholder="Ej: ZP-2026-001"
+            autocomplete="off"
+            style="min-height:52px;padding:14px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:var(--text-main);font:inherit;min-width:min(320px,100%);"
+          />
+          <button
+            type="button"
+            class="boton-principal-panel"
+            id="cargarProyectoClienteBtn"
+          >
+            Cargar proyecto
+          </button>
+          <button
+            type="button"
+            class="boton-secundario-panel"
+            id="cambiarProyectoCliente"
+          >
+            Cambiar codigo
+          </button>
+        </div>
+        <p class="texto-vacio" id="estadoAccesoCliente" style="margin-top:16px;">
+          Si ya cargaste un proyecto antes, lo recordaremos automaticamente en este dispositivo.
+        </p>
+      </section>
+
+      <section class="dashboard-cliente" id="dashboardCliente" hidden>
+        <section class="hero-cliente" data-revelar>
+          <article class="tarjeta-perfil">
+            <div class="foto-perfil-cliente" id="fotoPerfilCliente"></div>
+            <h2 class="nombre-cliente" id="nombrePerfilCliente"></h2>
+            <p id="correoPerfilCliente"></p>
+            <p id="usuarioPerfilCliente"></p>
+
+            <div class="campo-perfil">
+              <label for="campoNombreVisible">Nombre visible</label>
+              <input id="campoNombreVisible" type="text" />
+              <small>Cambia cómo quieres que aparezca tu cuenta.</small>
+            </div>
+
+            <div class="campo-perfil">
+              <label for="campoFotoPerfil">Foto de perfil</label>
+              <input id="campoFotoPerfil" type="text" placeholder="Ruta o URL" />
+              <small>Puedes usar una ruta local o dejarlo vacío.</small>
+            </div>
+
+            <div class="acciones-acceso">
+              <button
+                type="button"
+                class="boton-principal-panel"
+                id="guardarPerfilCliente"
+              >
+                Guardar perfil
+              </button>
+            </div>
+            <p class="estado-perfil" id="estadoPerfilCliente"></p>
+          </article>
+
+          <article>
+            <div class="encabezado-proyecto">
+              <div>
+                <p class="eyebrow">Dashboard del cliente</p>
+                <h1 id="tituloProyectoCliente"></h1>
+                <span class="codigo-proyecto" id="codigoProyectoCliente"></span>
+              </div>
+              <span class="chip-estado" id="estadoProyectoCliente"></span>
+            </div>
+
+            <div class="rejilla-resumen">
+              <article class="tarjeta-resumen">
+                <i class="bx bx-calendar"></i>
+                <strong id="datoDiasCliente"></strong>
+                <span>Dias transcurridos</span>
+              </article>
+              <article class="tarjeta-resumen">
+                <i class="bx bx-group"></i>
+                <strong id="datoEquipoCliente"></strong>
+                <span>Equipo asignado</span>
+              </article>
+              <article class="tarjeta-resumen">
+                <i class="bx bx-wrench"></i>
+                <strong id="datoServiciosCliente"></strong>
+                <span>Servicios activos</span>
+              </article>
+              <article class="tarjeta-resumen">
+                <i class="bx bx-trending-up"></i>
+                <strong id="datoProgresoCliente"></strong>
+                <span>Progreso</span>
+              </article>
+            </div>
+          </article>
+        </section>
+
+        <section class="barra-progreso-cliente" data-revelar>
+          <div class="fila-progreso-superior">
+            <h2>Progreso general del proyecto</h2>
+            <span class="valor-progreso" id="valorProgresoCliente"></span>
+          </div>
+          <div class="pista-progreso">
+            <div class="relleno-progreso" id="rellenoProgresoCliente"></div>
+          </div>
+          <div class="fila-progreso-fechas">
+            <span id="fechaInicioCliente"></span>
+            <span id="fechaEntregaCliente"></span>
+          </div>
+        </section>
+
+        <div class="pestanas-proyecto" data-revelar>
+          <button type="button" class="pestana-proyecto activa" data-vista="timeline">
+            Timeline
+          </button>
+          <button type="button" class="pestana-proyecto" data-vista="galeria">
+            Galeria
+          </button>
+          <button type="button" class="pestana-proyecto" data-vista="detalles">
+            Detalles
+          </button>
+          <button type="button" class="pestana-proyecto" data-vista="notificaciones">
+            Notificaciones
+          </button>
+        </div>
+
+        <section class="vista-proyecto" data-panel="timeline">
+          <div class="panel-timeline" data-revelar>
+            <h2>Linea de tiempo del proyecto</h2>
+            <div class="lista-linea-tiempo" id="listaLineaTiempo"></div>
+          </div>
+        </section>
+
+        <section class="vista-proyecto" data-panel="galeria" hidden>
+          <div class="panel-galeria" data-revelar>
+            <h2>Galeria de progreso</h2>
+            <div class="rejilla-galeria" id="galeriaProyectoCliente"></div>
+          </div>
+        </section>
+
+        <section class="vista-proyecto" data-panel="detalles" hidden>
+          <div class="panel-detalles" data-revelar>
+            <h2>Detalles del proyecto</h2>
+            <div class="rejilla-detalles">
+              <article class="seccion-detalle-cliente">
+                <h3><i class="bx bx-file"></i>Informacion general</h3>
+                <div class="lista-datos-cliente" id="datosGeneralesCliente"></div>
+              </article>
+
+              <article class="seccion-detalle-cliente">
+                <h3><i class="bx bx-wrench"></i>Servicios contratados</h3>
+                <div class="lista-servicios" id="serviciosCliente"></div>
+              </article>
+
+              <article class="seccion-detalle-cliente">
+                <h3><i class="bx bx-group"></i>Equipo asignado</h3>
+                <div class="lista-servicios" id="equipoCliente"></div>
+              </article>
+            </div>
+
+            <article class="seccion-detalle-cliente garantia-cliente">
+              <h3><i class="bx bx-notepad"></i>Garantia y mantenimiento</h3>
+              <p id="garantiaProyectoCliente"></p>
+              <div class="chips-garantia">
+                <span>Garantia 2 años</span>
+                <span>Inspecciones incluidas</span>
+                <span>Soporte 24/7</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="vista-proyecto" data-panel="notificaciones" hidden>
+          <div class="panel-detalles" data-revelar>
+            <h2>Notificaciones del proyecto</h2>
+            <div class="lista-linea-tiempo" id="listaNotificacionesCliente"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="estado-vacio-cliente" id="estadoVacioCliente" hidden>
+        <div class="titulo-vacio">
+          <p class="eyebrow">Proyecto no cargado</p>
+          <h2>Tu panel esta listo para mostrar el avance.</h2>
+        </div>
+
+        <div class="panel-vacio-cliente" data-revelar>
+          <h2 id="tituloVacioCliente">Aun no se ha cargado un proyecto.</h2>
+          <p class="texto-vacio" id="mensajeVacioCliente">
+            Cuando ingreses un codigo valido, aqui veras la linea de tiempo, la
+            galeria, los servicios y las notificaciones de ese proyecto.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="contenedor-footer">
+        <div class="marca-footer">
+          <a href="index.html" class="logo">Zona<span>Park</span></a>
+          <p>
+            Soluciones modernas para transformar parqueos en espacios mas
+            limpios, visibles y funcionales.
+          </p>
+        </div>
+
+        <div class="enlaces-footer">
+          <h4>Navegacion</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="planes.html">Planes</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="proyectos.html">Panel del cliente</a></li>
+          </ul>
+        </div>
+
+        <div class="contacto-footer">
+          <h4>Contacto</h4>
+          <p>Email: contacto@zonapark.com</p>
+          <p>Tel: +1 849-565-3344</p>
+          <p>Ubicacion: Santo Domingo, Republica Dominicana</p>
+        </div>
+      </div>
+
+      <div class="pie-footer">
+        <p>&copy; 2026 ZonaPark. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="Script.js"></script>
+    <script type="text/plain" id="legacyPanelClienteScript">
+      const proyectoBase = {
+        username: "clientezonapark",
+        fullName: "Escuela Los Angeles",
+        email: "contacto@escuelalosangeles.edu.do",
+        profilePhoto: "",
+        hasActiveProject: true,
+        hasPlan: true,
+        projectCode: "ZP-2026-089",
+        projectName: "Escuela Los Angeles",
+        projectStatus: "En progreso",
+        progressPercent: 60,
+        startDate: "14/1/2026",
+        estimatedEndDate: "21/1/2026",
+        assignedTeam: 6,
+        activeServices: 3,
+        daysElapsed: 5,
+        totalDays: 8,
+        areaTotal: "850 m²",
+        clientName: "Ministerio de Educación",
+        warrantyCopy:
+          "Este proyecto incluye 2 años de garantía en materiales y mano de obra. Inspecciones semestrales programadas sin costo adicional.",
+        contractedServices: [
+          { name: "Reparación de Paños", status: "Completado" },
+          { name: "Nivelación de Suelos", status: "En progreso" },
+          { name: "Señalización Termoplástica", status: "Pendiente" },
+        ],
+        teamMembers: [
+          { name: "Lesly", cargo: "Coordinacion", departamento: "Operaciones" },
+          { name: "Gilbert", cargo: "Supervision", departamento: "Calidad" },
+        ],
+        notifications: [
+          {
+            titulo: "Proyecto registrado",
+            mensaje: "Tu proyecto fue creado y ya esta visible en el panel del cliente.",
+            tipo: "aprobacion",
+            fecha: "14/1/2026 08:00",
+          },
+        ],
+        timeline: [
+          {
+            day: "Día 1",
+            title: "Demolición y Limpieza",
+            description: "Remoción de paños dañados y preparación del terreno.",
+            status: "completed",
+            photos: 3,
+          },
+          {
+            day: "Día 2",
+            title: "Nivelación del Terreno",
+            description: "Relleno de baches y compactación.",
+            status: "completed",
+            photos: 2,
+          },
+          {
+            day: "Día 3",
+            title: "Vertido de Concreto",
+            description: "Aplicación de base estructural reforzada.",
+            status: "active",
+            photos: 1,
+          },
+          {
+            day: "Día 5",
+            title: "Demarcación Inicial",
+            description: "Marcado de zonas de circulación y espacios reservados.",
+            status: "pending",
+            photos: 0,
+          },
+        ],
+        gallery: [
+          {
+            src: "Imagenes/PARQUEOS RECIENTES (1).jpg",
+            caption: "Vista inicial del avance",
+            date: "14/1/2026 08:00",
+          },
+          {
+            src: "Imagenes/PARQUEOS RECIENTES (2).jpg",
+            caption: "Trabajo de demarcacion",
+            date: "15/1/2026 11:15",
+          },
+          {
+            src: "Imagenes/PARQUEOS RECIENTES (3).jpg",
+            caption: "Ejecucion en campo",
+            date: "16/1/2026 09:30",
+          },
+          {
+            src: "Imagenes/PARQUEOS RECIENTES (4).jpg",
+            caption: "Resultado final",
+            date: "18/1/2026 16:20",
+          },
+        ],
+      };
+
+      const clavePerfilCliente = "zonapark-panel-cliente";
+      const apiBaseCliente =
+        window.location.port === "3000"
+          ? ""
+          : `${window.location.protocol}//${window.location.hostname || "localhost"}:3000`;
+      const dashboard = document.getElementById("dashboardCliente");
+      const tabsProyecto = Array.from(document.querySelectorAll(".pestana-proyecto"));
+      const vistasProyecto = Array.from(document.querySelectorAll(".vista-proyecto"));
+
+      function cargarProyectoCliente() {
+        try {
+          const guardado = localStorage.getItem(clavePerfilCliente);
+          return guardado
+            ? { ...proyectoBase, ...JSON.parse(guardado) }
+            : { ...proyectoBase };
+        } catch (error) {
+          return { ...proyectoBase };
+        }
+      }
+
+      function guardarProyectoCliente(datos) {
+        localStorage.setItem(
+          clavePerfilCliente,
+          JSON.stringify({
+            fullName: datos.fullName,
+            profilePhoto: datos.profilePhoto,
+          })
+        );
+      }
+
+      let proyectoCliente = null;
+
+      function renderProfilePhoto(path) {
+        const target = document.getElementById("fotoPerfilCliente");
+
+        if (!path) {
+          target.innerHTML = '<i class="bx bx-user"></i>';
+          return;
+        }
+
+        target.innerHTML = `<img src="${path}" alt="Foto de perfil del cliente" />`;
+      }
+
+      function renderTimeline(items) {
+        const list = document.getElementById("listaLineaTiempo");
+        list.innerHTML = items
+          .map((item) => {
+            const statusClass =
+              item.status === "completed"
+                ? "completado"
+                : item.status === "active"
+                ? "activo"
+                : "pendiente";
+
+            return `
+              <article class="item-linea-tiempo ${statusClass}">
+                <span class="punto-linea-tiempo">
+                  <i class="bx ${item.status === "completed" ? "bx-check" : item.status === "active" ? "bx-time" : "bx-loader-circle"}"></i>
+                </span>
+                <span class="etiqueta-dia">${item.day}</span>
+                <div class="cabecera-linea-tiempo">
+                  <h3>${item.title}</h3>
+                  <span class="contador-fotos"><i class="bx bx-image"></i>${item.photos} fotos</span>
+                </div>
+                <div class="detalle-linea-tiempo">
+                  <p>${item.description}</p>
+                </div>
+                ${
+                  item.status === "active"
+                    ? '<p class="estado-linea-tiempo"><i class="bx bx-time-five"></i> En proceso ahora...</p>'
+                    : ""
+                }
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderGallery(images) {
+        const gallery = document.getElementById("galeriaProyectoCliente");
+        gallery.innerHTML = (images || [])
+          .map(
+            (image) => `
+              <figure>
+                <img
+                  src="${image.src || image}"
+                  alt="${image.caption || "Avance del proyecto del cliente"}"
+                />
+                <figcaption>${image.caption || "Registro visual del proyecto"}${image.date ? ` · ${image.date}` : ""}</figcaption>
+              </figure>
+            `
+          )
+          .join("");
+      }
+
+      function renderDetails(user) {
+        document.getElementById("datosGeneralesCliente").innerHTML = `
+          <div class="fila-dato-cliente"><span>Cliente</span><strong>${user.clientName}</strong></div>
+          <div class="fila-dato-cliente"><span>Area total</span><strong>${user.areaTotal}</strong></div>
+          <div class="fila-dato-cliente"><span>Codigo</span><strong>${user.projectCode}</strong></div>
+          <div class="fila-dato-cliente"><span>Duracion</span><strong>${user.totalDays} dias</strong></div>
+        `;
+
+        document.getElementById("serviciosCliente").innerHTML = user.contractedServices
+          .map((service) => {
+            const statusClass =
+              service.status === "Completado"
+                ? "completado"
+                : service.status === "En progreso"
+                ? "en-progreso"
+                : "pendiente";
+
+            return `
+              <div class="item-servicio">
+                <strong>${service.name}</strong>
+                <span class="estado-servicio ${statusClass}">${service.status}</span>
+              </div>
+            `;
+          })
+          .join("");
+
+        const teamMembers = user.teamMembers || [];
+        document.getElementById("equipoCliente").innerHTML = teamMembers.length
+          ? teamMembers
+              .map(
+                (member) => `
+                  <div class="item-servicio">
+                    <strong>${member.name}</strong>
+                    <span class="estado-servicio pendiente">${member.cargo || member.departamento || "Equipo asignado"}</span>
+                  </div>
+                `
+              )
+              .join("")
+          : `
+              <div class="item-servicio">
+                <strong>Sin equipo asignado</strong>
+                <span class="estado-servicio pendiente">Pendiente</span>
+              </div>
+            `;
+
+        document.getElementById("garantiaProyectoCliente").textContent =
+          user.warrantyCopy;
+      }
+
+      function renderNotifications(items) {
+        const list = document.getElementById("listaNotificacionesCliente");
+        const rows = items || [];
+        list.innerHTML = rows.length
+          ? rows
+          .map(
+            (item) => `
+              <article class="item-linea-tiempo activo">
+                <span class="punto-linea-tiempo">
+                  <i class="bx bx-bell"></i>
+                </span>
+                <span class="etiqueta-dia">${item.fecha || "Ahora"}</span>
+                <div class="cabecera-linea-tiempo">
+                  <h3>${item.titulo || "Notificacion"}</h3>
+                  <span class="contador-fotos">${item.tipo || "general"}</span>
+                </div>
+                <div class="detalle-linea-tiempo">
+                  <p>${item.mensaje || ""}</p>
+                </div>
+              </article>
+            `
+          )
+          .join("")
+          : `
+            <article class="item-linea-tiempo pendiente">
+              <span class="punto-linea-tiempo">
+                <i class="bx bx-bell-off"></i>
+              </span>
+              <span class="etiqueta-dia">Sin avisos</span>
+              <div class="cabecera-linea-tiempo">
+                <h3>No hay notificaciones todavia</h3>
+              </div>
+              <div class="detalle-linea-tiempo">
+                <p>Los cambios del proyecto apareceran aqui en cuanto el equipo registre nuevas acciones.</p>
+              </div>
+            </article>
+          `;
+      }
+
+      function renderProject(user) {
+        document.getElementById("nombrePerfilCliente").textContent =
+          user.fullName || user.username;
+        document.getElementById("correoPerfilCliente").textContent = user.email;
+        document.getElementById(
+          "usuarioPerfilCliente"
+        ).textContent = `Usuario: ${user.username}`;
+        document.getElementById("campoNombreVisible").value =
+          user.fullName || "";
+        document.getElementById("campoFotoPerfil").value =
+          user.profilePhoto || "";
+        renderProfilePhoto(user.profilePhoto);
+
+        document.getElementById("tituloProyectoCliente").textContent =
+          user.projectName;
+        document.getElementById(
+          "codigoProyectoCliente"
+        ).textContent = `Codigo: ${user.projectCode}`;
+        document.getElementById("estadoProyectoCliente").textContent =
+          user.projectStatus;
+        document.getElementById("datoDiasCliente").textContent = `${user.daysElapsed} de ${user.totalDays}`;
+        document.getElementById("datoEquipoCliente").textContent =
+          `${user.assignedTeam} personas`;
+        document.getElementById("datoServiciosCliente").textContent =
+          `${user.activeServices} activos`;
+        document.getElementById("datoProgresoCliente").textContent =
+          `${user.progressPercent}%`;
+        document.getElementById("valorProgresoCliente").textContent =
+          `${user.progressPercent}%`;
+        document.getElementById("rellenoProgresoCliente").style.width =
+          `${user.progressPercent}%`;
+        document.getElementById(
+          "fechaInicioCliente"
+        ).textContent = `Inicio: ${user.startDate}`;
+        document.getElementById(
+          "fechaEntregaCliente"
+        ).textContent = `Entrega: ${user.estimatedEndDate}`;
+
+        renderTimeline(user.timeline);
+        renderGallery(user.gallery);
+        renderDetails(user);
+        renderNotifications(user.notifications);
+      }
+
+      tabsProyecto.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabsProyecto.forEach((item) =>
+            item.classList.toggle("activa", item === tab)
+          );
+          vistasProyecto.forEach((view) => {
+            view.hidden = view.dataset.panel !== tab.dataset.vista;
+          });
+        });
+      });
+
+      document
+        .getElementById("guardarPerfilCliente")
+        .addEventListener("click", () => {
+          if (!proyectoCliente) {
+            document.getElementById("estadoPerfilCliente").textContent =
+              "Todavia no hay un proyecto visible para guardar cambios.";
+            return;
+          }
+
+          proyectoCliente.fullName =
+            document.getElementById("campoNombreVisible").value.trim() ||
+            proyectoCliente.fullName ||
+            proyectoCliente.projectName;
+          proyectoCliente.profilePhoto =
+            document.getElementById("campoFotoPerfil").value.trim();
+          guardarProyectoCliente(proyectoCliente);
+
+          document.getElementById("estadoPerfilCliente").textContent =
+            "Perfil actualizado.";
+          renderProfilePhoto(proyectoCliente.profilePhoto);
+          document.getElementById("nombrePerfilCliente").textContent =
+            proyectoCliente.fullName || proyectoCliente.username;
+        });
+
+      function cargarPerfilGuardado() {
+        try {
+          const guardado = localStorage.getItem(clavePerfilCliente);
+          return guardado ? JSON.parse(guardado) : {};
+        } catch (error) {
+          return {};
+        }
+      }
+
+      function renderEmptyProject() {
+        dashboard.hidden = true;
+        document.getElementById("estadoVacioCliente").hidden = false;
+      }
+
+      async function sincronizarPanelCliente() {
+        renderEmptyProject();
+
+        try {
+          const response = await fetch(
+            `${apiBaseCliente}/api/clientes/proyecto-activo?t=${Date.now()}`,
+            { cache: "no-store" }
+          );
+
+          if (!response.ok) {
+            return;
+          }
+
+          const data = await response.json();
+          const perfilGuardado = cargarPerfilGuardado();
+
+          proyectoCliente = {
+            ...data,
+            fullName: perfilGuardado.fullName || data.fullName || "",
+            profilePhoto: perfilGuardado.profilePhoto || data.profilePhoto || "",
+            contractedServices: data.contractedServices || [],
+            teamMembers: data.teamMembers || [],
+            timeline: data.timeline || [],
+            notifications: data.notifications || [],
+            gallery: data.gallery || [],
+          };
+
+          document.getElementById("estadoVacioCliente").hidden = true;
+          dashboard.hidden = false;
+          renderProject(proyectoCliente);
+        } catch (error) {
+          renderEmptyProject();
+        }
+      }
+
+      sincronizarPanelCliente();
+      window.setInterval(sincronizarPanelCliente, 10000);
+    </script>
+    <script>
+      const clavePerfilCliente = "zonapark-panel-cliente-profiles";
+      const claveCodigoProyectoCliente = "zonapark-panel-cliente-codigo";
+      const apiBaseCliente =
+        window.location.port === "3000"
+          ? ""
+          : `${window.location.protocol}//${window.location.hostname || "localhost"}:3000`;
+      const campoCodigoProyecto = document.getElementById("codigoProyectoClienteInput");
+      const botonCargarProyecto = document.getElementById("cargarProyectoClienteBtn");
+      const botonCambiarProyecto = document.getElementById("cambiarProyectoCliente");
+      const estadoAccesoCliente = document.getElementById("estadoAccesoCliente");
+      const dashboard = document.getElementById("dashboardCliente");
+      const estadoVacioCliente = document.getElementById("estadoVacioCliente");
+      const tituloVacioCliente = document.getElementById("tituloVacioCliente");
+      const mensajeVacioCliente = document.getElementById("mensajeVacioCliente");
+      const tabsProyecto = Array.from(document.querySelectorAll(".pestana-proyecto"));
+      const vistasProyecto = Array.from(document.querySelectorAll(".vista-proyecto"));
+      let proyectoCliente = null;
+      let codigoProyectoActual = "";
+
+      function normalizarCodigoProyecto(value) {
+        return String(value || "")
+          .trim()
+          .toUpperCase()
+          .replace(/\s+/g, "");
+      }
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function cargarPerfilesGuardados() {
+        try {
+          const guardado = localStorage.getItem(clavePerfilCliente);
+          return guardado ? JSON.parse(guardado) : {};
+        } catch (error) {
+          return {};
+        }
+      }
+
+      function cargarPerfilGuardadoPorCodigo(codigoProyecto) {
+        const perfiles = cargarPerfilesGuardados();
+        return perfiles[codigoProyecto] || {};
+      }
+
+      function guardarProyectoCliente(codigoProyecto, datos) {
+        const perfiles = cargarPerfilesGuardados();
+        perfiles[codigoProyecto] = {
+          fullName: datos.fullName,
+          profilePhoto: datos.profilePhoto,
+        };
+        localStorage.setItem(clavePerfilCliente, JSON.stringify(perfiles));
+      }
+
+      function mostrarEstadoAcceso(message, isError = false) {
+        estadoAccesoCliente.textContent = message;
+        estadoAccesoCliente.style.color = isError ? "#ffb4b4" : "";
+      }
+
+      function renderProfilePhoto(path) {
+        const target = document.getElementById("fotoPerfilCliente");
+
+        if (!path) {
+          target.innerHTML = '<i class="bx bx-user"></i>';
+          return;
+        }
+
+        target.innerHTML = `<img src="${escapeHtml(path)}" alt="Foto de perfil del cliente" />`;
+      }
+
+      function renderTimeline(items) {
+        const list = document.getElementById("listaLineaTiempo");
+        const rows = items || [];
+
+        if (!rows.length) {
+          list.innerHTML = `
+            <article class="item-linea-tiempo pendiente">
+              <span class="punto-linea-tiempo">
+                <i class="bx bx-calendar-x"></i>
+              </span>
+              <span class="etiqueta-dia">Sin etapas</span>
+              <div class="cabecera-linea-tiempo">
+                <h3>No hay avances visibles todavia</h3>
+              </div>
+              <div class="detalle-linea-tiempo">
+                <p>Cuando el equipo agregue etapas a este proyecto, apareceran aqui.</p>
+              </div>
+            </article>
+          `;
+          return;
+        }
+
+        list.innerHTML = rows
+          .map((item) => {
+            const statusClass =
+              item.status === "completed"
+                ? "completado"
+                : item.status === "active"
+                ? "activo"
+                : "pendiente";
+
+            return `
+              <article class="item-linea-tiempo ${statusClass}">
+                <span class="punto-linea-tiempo">
+                  <i class="bx ${item.status === "completed" ? "bx-check" : item.status === "active" ? "bx-time" : "bx-loader-circle"}"></i>
+                </span>
+                <span class="etiqueta-dia">${escapeHtml(item.day)}</span>
+                <div class="cabecera-linea-tiempo">
+                  <h3>${escapeHtml(item.title)}</h3>
+                  <span class="contador-fotos"><i class="bx bx-image"></i>${Number(item.photos || 0)} fotos</span>
+                </div>
+                <div class="detalle-linea-tiempo">
+                  <p>${escapeHtml(item.description || "Sin descripcion adicional.")}</p>
+                </div>
+                ${
+                  item.status === "active"
+                    ? '<p class="estado-linea-tiempo"><i class="bx bx-time-five"></i> En proceso ahora...</p>'
+                    : ""
+                }
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderGallery(images) {
+        const gallery = document.getElementById("galeriaProyectoCliente");
+        const rows = images || [];
+
+        gallery.innerHTML = rows.length
+          ? rows
+              .map(
+                (image) => `
+                  <figure>
+                    <img
+                      src="${escapeHtml(image.src || image)}"
+                      alt="${escapeHtml(image.caption || "Avance del proyecto del cliente")}"
+                    />
+                    <figcaption>${escapeHtml(image.caption || "Registro visual del proyecto")}${image.date ? ` · ${escapeHtml(image.date)}` : ""}</figcaption>
+                  </figure>
+                `
+              )
+              .join("")
+          : `
+              <article class="item-linea-tiempo pendiente" style="grid-column:1/-1;">
+                <span class="punto-linea-tiempo">
+                  <i class="bx bx-image-off"></i>
+                </span>
+                <span class="etiqueta-dia">Sin fotos</span>
+                <div class="cabecera-linea-tiempo">
+                  <h3>No hay imagenes visibles todavia</h3>
+                </div>
+                <div class="detalle-linea-tiempo">
+                  <p>Las nuevas fotos del proyecto apareceran aqui en cuanto el equipo las publique.</p>
+                </div>
+              </article>
+            `;
+      }
+
+      function renderDetails(user) {
+        document.getElementById("datosGeneralesCliente").innerHTML = `
+          <div class="fila-dato-cliente"><span>Cliente</span><strong>${escapeHtml(user.clientName)}</strong></div>
+          <div class="fila-dato-cliente"><span>Area total</span><strong>${escapeHtml(user.areaTotal || "No especificada")}</strong></div>
+          <div class="fila-dato-cliente"><span>Codigo</span><strong>${escapeHtml(user.projectCode)}</strong></div>
+          <div class="fila-dato-cliente"><span>Duracion</span><strong>${Number(user.totalDays || 0)} dias</strong></div>
+        `;
+
+        const servicios = user.contractedServices || [];
+        document.getElementById("serviciosCliente").innerHTML = servicios.length
+          ? servicios
+              .map((service) => {
+                const statusClass =
+                  service.status === "Completado"
+                    ? "completado"
+                    : service.status === "En progreso"
+                    ? "en-progreso"
+                    : "pendiente";
+
+                return `
+                  <div class="item-servicio">
+                    <strong>${escapeHtml(service.name)}</strong>
+                    <span class="estado-servicio ${statusClass}">${escapeHtml(service.status)}</span>
+                  </div>
+                `;
+              })
+              .join("")
+          : `
+              <div class="item-servicio">
+                <strong>Sin servicios visibles</strong>
+                <span class="estado-servicio pendiente">Pendiente</span>
+              </div>
+            `;
+
+        const teamMembers = user.teamMembers || [];
+        document.getElementById("equipoCliente").innerHTML = teamMembers.length
+          ? teamMembers
+              .map(
+                (member) => `
+                  <div class="item-servicio">
+                    <strong>${escapeHtml(member.name)}</strong>
+                    <span class="estado-servicio pendiente">${escapeHtml(member.rol_en_proyecto || member.cargo || member.departamento || "Equipo asignado")}</span>
+                  </div>
+                `
+              )
+              .join("")
+          : `
+              <div class="item-servicio">
+                <strong>Sin equipo asignado</strong>
+                <span class="estado-servicio pendiente">Pendiente</span>
+              </div>
+            `;
+
+        document.getElementById("garantiaProyectoCliente").textContent =
+          user.warrantyCopy;
+      }
+
+      function renderNotifications(items) {
+        const list = document.getElementById("listaNotificacionesCliente");
+        const rows = items || [];
+
+        list.innerHTML = rows.length
+          ? rows
+              .map(
+                (item) => `
+                  <article class="item-linea-tiempo activo">
+                    <span class="punto-linea-tiempo">
+                      <i class="bx bx-bell"></i>
+                    </span>
+                    <span class="etiqueta-dia">${escapeHtml(item.fecha || "Ahora")}</span>
+                    <div class="cabecera-linea-tiempo">
+                      <h3>${escapeHtml(item.titulo || "Notificacion")}</h3>
+                      <span class="contador-fotos">${escapeHtml(item.tipo || "general")}</span>
+                    </div>
+                    <div class="detalle-linea-tiempo">
+                      <p>${escapeHtml(item.mensaje || "")}</p>
+                    </div>
+                  </article>
+                `
+              )
+              .join("")
+          : `
+              <article class="item-linea-tiempo pendiente">
+                <span class="punto-linea-tiempo">
+                  <i class="bx bx-bell-off"></i>
+                </span>
+                <span class="etiqueta-dia">Sin avisos</span>
+                <div class="cabecera-linea-tiempo">
+                  <h3>No hay notificaciones todavia</h3>
+                </div>
+                <div class="detalle-linea-tiempo">
+                  <p>Los cambios del proyecto apareceran aqui en cuanto el equipo registre nuevas acciones.</p>
+                </div>
+              </article>
+            `;
+      }
+
+      function renderProject(user) {
+        document.getElementById("nombrePerfilCliente").textContent =
+          user.fullName || user.username || user.clientName;
+        document.getElementById("correoPerfilCliente").textContent =
+          user.email || "Sin correo disponible";
+        document.getElementById(
+          "usuarioPerfilCliente"
+        ).textContent = `Codigo consultado: ${user.projectCode}`;
+        document.getElementById("campoNombreVisible").value =
+          user.fullName || "";
+        document.getElementById("campoFotoPerfil").value =
+          user.profilePhoto || "";
+        renderProfilePhoto(user.profilePhoto);
+
+        document.getElementById("tituloProyectoCliente").textContent =
+          user.projectName;
+        document.getElementById(
+          "codigoProyectoCliente"
+        ).textContent = `Codigo: ${user.projectCode}`;
+        document.getElementById("estadoProyectoCliente").textContent =
+          user.projectStatus;
+        document.getElementById("datoDiasCliente").textContent =
+          `${user.daysElapsed} de ${user.totalDays}`;
+        document.getElementById("datoEquipoCliente").textContent =
+          `${user.assignedTeam} personas`;
+        document.getElementById("datoServiciosCliente").textContent =
+          `${user.activeServices} activos`;
+        document.getElementById("datoProgresoCliente").textContent =
+          `${user.progressPercent}%`;
+        document.getElementById("valorProgresoCliente").textContent =
+          `${user.progressPercent}%`;
+        document.getElementById("rellenoProgresoCliente").style.width =
+          `${user.progressPercent}%`;
+        document.getElementById(
+          "fechaInicioCliente"
+        ).textContent = `Inicio: ${user.startDate || "Pendiente"}`;
+        document.getElementById(
+          "fechaEntregaCliente"
+        ).textContent = `Entrega: ${user.estimatedEndDate || "Pendiente"}`;
+
+        renderTimeline(user.timeline);
+        renderGallery(user.gallery);
+        renderDetails(user);
+        renderNotifications(user.notifications);
+      }
+
+      function renderEmptyProject(title, message) {
+        dashboard.hidden = true;
+        estadoVacioCliente.hidden = false;
+        tituloVacioCliente.textContent =
+          title || "Aun no se ha cargado un proyecto.";
+        mensajeVacioCliente.textContent =
+          message ||
+          "Cuando ingreses un codigo valido, aqui veras la linea de tiempo, la galeria, los servicios y las notificaciones de ese proyecto.";
+      }
+
+      async function sincronizarPanelCliente(codigoProyecto, preserveStatus = false) {
+        const codigoNormalizado = normalizarCodigoProyecto(codigoProyecto);
+
+        if (!codigoNormalizado) {
+          proyectoCliente = null;
+          codigoProyectoActual = "";
+          localStorage.removeItem(claveCodigoProyectoCliente);
+          renderEmptyProject();
+          mostrarEstadoAcceso(
+            "Escribe un codigo de proyecto para consultar la informacion registrada."
+          );
+          return;
+        }
+
+        if (!preserveStatus) {
+          mostrarEstadoAcceso("Cargando proyecto...");
+        }
+
+        try {
+          const response = await fetch(
+            `${apiBaseCliente}/api/clientes/proyecto-activo?codigo=${encodeURIComponent(
+              codigoNormalizado
+            )}&t=${Date.now()}`,
+            { cache: "no-store" }
+          );
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(
+              errorData.error || "No se pudo cargar el proyecto solicitado."
+            );
+          }
+
+          const data = await response.json();
+          const perfilGuardado = cargarPerfilGuardadoPorCodigo(codigoNormalizado);
+
+          proyectoCliente = {
+            ...data,
+            fullName: perfilGuardado.fullName || data.fullName || "",
+            profilePhoto: perfilGuardado.profilePhoto || data.profilePhoto || "",
+            contractedServices: data.contractedServices || [],
+            teamMembers: data.teamMembers || [],
+            timeline: data.timeline || [],
+            notifications: data.notifications || [],
+            gallery: data.gallery || [],
+          };
+          codigoProyectoActual = codigoNormalizado;
+          campoCodigoProyecto.value = codigoNormalizado;
+          localStorage.setItem(claveCodigoProyectoCliente, codigoNormalizado);
+
+          estadoVacioCliente.hidden = true;
+          dashboard.hidden = false;
+          mostrarEstadoAcceso(
+            `Proyecto ${codigoNormalizado} cargado correctamente.`
+          );
+          renderProject(proyectoCliente);
+        } catch (error) {
+          proyectoCliente = null;
+          codigoProyectoActual = "";
+          dashboard.hidden = true;
+          renderEmptyProject(
+            "No pudimos cargar ese proyecto.",
+            error.message || "Revisa el codigo ingresado y vuelve a intentarlo."
+          );
+          mostrarEstadoAcceso(
+            error.message || "No se pudo cargar el proyecto solicitado.",
+            true
+          );
+        }
+      }
+
+      tabsProyecto.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabsProyecto.forEach((item) =>
+            item.classList.toggle("activa", item === tab)
+          );
+          vistasProyecto.forEach((view) => {
+            view.hidden = view.dataset.panel !== tab.dataset.vista;
+          });
+        });
+      });
+
+      document
+        .getElementById("guardarPerfilCliente")
+        .addEventListener("click", () => {
+          if (!proyectoCliente || !codigoProyectoActual) {
+            document.getElementById("estadoPerfilCliente").textContent =
+              "Primero debes cargar un proyecto valido.";
+            return;
+          }
+
+          proyectoCliente.fullName =
+            document.getElementById("campoNombreVisible").value.trim() ||
+            proyectoCliente.fullName ||
+            proyectoCliente.clientName ||
+            proyectoCliente.projectName;
+          proyectoCliente.profilePhoto =
+            document.getElementById("campoFotoPerfil").value.trim();
+          guardarProyectoCliente(codigoProyectoActual, proyectoCliente);
+
+          document.getElementById("estadoPerfilCliente").textContent =
+            "Perfil actualizado.";
+          renderProfilePhoto(proyectoCliente.profilePhoto);
+          document.getElementById("nombrePerfilCliente").textContent =
+            proyectoCliente.fullName || proyectoCliente.username;
+        });
+
+      botonCargarProyecto.addEventListener("click", () => {
+        sincronizarPanelCliente(campoCodigoProyecto.value);
+      });
+
+      botonCambiarProyecto.addEventListener("click", () => {
+        campoCodigoProyecto.focus();
+        campoCodigoProyecto.select();
+        mostrarEstadoAcceso(
+          "Puedes escribir otro codigo y volver a cargar el proyecto."
+        );
+      });
+
+      campoCodigoProyecto.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          sincronizarPanelCliente(campoCodigoProyecto.value);
+        }
+      });
+
+      renderEmptyProject();
+      const codigoRecordado =
+        localStorage.getItem(claveCodigoProyectoCliente) || "";
+
+      if (codigoRecordado) {
+        campoCodigoProyecto.value = codigoRecordado;
+        sincronizarPanelCliente(codigoRecordado, true);
+      } else {
+        mostrarEstadoAcceso(
+          "Si ya cargaste un proyecto antes, lo recordaremos automaticamente en este dispositivo."
+        );
+      }
+
+      window.setInterval(() => {
+        if (codigoProyectoActual) {
+          sincronizarPanelCliente(codigoProyectoActual, true);
+        }
+      }, 10000);
+    </script>
+  </body>
+   <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {},
+      Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"),
+        s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/69bda5eb6bf0301c39b08bf5/1jk6d087s";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+</html>

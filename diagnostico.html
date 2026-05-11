@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Diagnostico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .pagina-diagnostico {
+        width: var(--content-width);
+        margin: 0 auto;
+        padding: 68px 0 90px;
+      }
+
+      .encabezado-diagnostico {
+        max-width: 820px;
+        margin: 0 auto 34px;
+        text-align: center;
+      }
+
+      .encabezado-diagnostico .eyebrow {
+        width: fit-content;
+        margin: 0 auto 18px;
+        text-align: center;
+        padding-left: 0.22em;
+        color: var(--gold-soft);
+      }
+
+      .encabezado-diagnostico h1 {
+        margin: 0;
+        font-size: clamp(2.7rem, 5vw, 4.9rem);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+      }
+
+      .encabezado-diagnostico p {
+        max-width: 720px;
+        margin: 18px auto 0;
+        font-size: 1.06rem;
+        line-height: 1.7;
+        color: var(--text-soft);
+      }
+
+      .wizard,
+      .result-view {
+        width: min(100%, 980px);
+        margin: 0 auto;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: end;
+      }
+
+      .step-item {
+        text-align: center;
+        opacity: 0.75;
+      }
+
+      .step-item strong,
+      .step-item span {
+        display: block;
+      }
+
+      .step-item strong {
+        margin-top: 10px;
+        font-size: 1.05rem;
+      }
+
+      .step-item.current,
+      .step-item.done {
+        opacity: 1;
+      }
+
+      .step-item.current strong,
+      .step-item.done strong {
+        color: var(--gold-soft);
+      }
+
+      .step-bubble {
+        width: 40px;
+        height: 40px;
+        margin: 0 auto;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        background: rgba(17, 27, 38, 0.9);
+        border: 1px solid var(--line);
+      }
+
+      .step-item.current .step-bubble,
+      .step-item.done .step-bubble {
+        background: linear-gradient(180deg, var(--gold-main), var(--gold-deep));
+        box-shadow: 0 12px 22px rgba(200, 159, 61, 0.18);
+      }
+
+      .step-item.done .step-bubble::before {
+        content: "✓";
+      }
+
+      .step-item.done .step-bubble {
+        font-size: 0;
+      }
+
+      .step-item span,
+      .helper-text,
+      .panel-heading p,
+      .result-header p,
+      .result-footnote,
+      .empty-state,
+      .tips-strip span,
+      .problem-copy small,
+      .upload-meta span,
+      .issue-copy small,
+      .summary-card span {
+        color: var(--text-soft);
+      }
+
+      .progress-track {
+        margin-top: 18px;
+        height: 8px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .progress-fill {
+        width: 33.333%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--gold-main), var(--blue-light));
+        transition: width 240ms ease;
+      }
+
+      .panel {
+        display: none;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
+      .panel-card,
+      .result-shell {
+        margin-top: 34px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(
+          180deg,
+          rgba(17, 27, 38, 0.96),
+          rgba(10, 17, 24, 0.96)
+        );
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        padding: 32px;
+      }
+
+      .panel-card h3,
+      .result-header h3,
+      .result-panel h4 {
+        margin: 0;
+        letter-spacing: -0.04em;
+      }
+
+      .panel-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .panel-card h3 {
+        font-size: clamp(2rem, 3vw, 3rem);
+      }
+
+      .panel-card > p,
+      .panel-heading p {
+        margin: 10px 0 0;
+      }
+
+      .mini-stat,
+      .support-chip {
+        min-width: 146px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        border: 1px solid var(--line-strong);
+        background: rgba(17, 27, 38, 0.72);
+        text-align: right;
+      }
+
+      .mini-stat span,
+      .support-chip {
+        color: var(--text-soft);
+        font-size: 0.9rem;
+      }
+
+      .mini-stat strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--gold-soft);
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .problem-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 24px;
+        border-radius: 20px;
+        text-align: left;
+        color: var(--text-main);
+        background: rgba(18, 61, 99, 0.2);
+        border: 1px solid var(--line);
+      }
+
+      .problem-card:hover {
+        border-color: rgba(200, 159, 61, 0.34);
+        background: rgba(18, 61, 99, 0.3);
+      }
+
+      .problem-card.selected {
+        border-color: rgba(200, 159, 61, 0.48);
+        background: linear-gradient(
+          180deg,
+          rgba(18, 61, 99, 0.42),
+          rgba(17, 27, 38, 0.96)
+        );
+      }
+
+      .problem-icon {
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        color: var(--gold-soft);
+        font-size: 1.8rem;
+        background: rgba(17, 27, 38, 0.95);
+      }
+
+      .problem-copy {
+        display: grid;
+        gap: 4px;
+      }
+
+      .problem-copy strong {
+        font-size: 1.15rem;
+      }
+
+      .helper-text {
+        margin-top: 18px;
+      }
+
+      .helper-text::before {
+        content: "◔";
+        color: var(--gold-soft);
+        margin-right: 8px;
+      }
+
+      .panel-actions {
+        margin-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .upload-zone {
+        margin-top: 28px;
+        min-height: 220px;
+        border-radius: 24px;
+        border: 2px dashed rgba(31, 91, 143, 0.35);
+        background: rgba(18, 61, 99, 0.12);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 24px;
+        cursor: pointer;
+      }
+
+      .upload-zone input {
+        display: none;
+      }
+
+      .upload-zone strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 1.8rem;
+      }
+
+      .upload-zone small {
+        display: block;
+        margin-top: 8px;
+        color: var(--text-soft);
+        font-size: 1.05rem;
+      }
+
+      .upload-icon {
+        font-size: 3rem;
+        color: var(--gold-soft);
+      }
+
+      .uploads-block {
+        margin-top: 28px;
+      }
+
+      .upload-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .upload-item,
+      .identified-item {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 18px 16px;
+        border-radius: 18px;
+        background: rgba(18, 61, 99, 0.18);
+        border: 1px solid var(--line);
+      }
+
+      .upload-file-icon,
+      .issue-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(17, 27, 38, 0.9);
+        color: var(--gold-soft);
+        font-weight: 800;
+      }
+
+      .upload-meta strong,
+      .issue-copy strong,
+      .summary-card strong {
+        display: block;
+      }
+
+      .remove-file {
+        color: var(--gold-soft);
+        background: transparent;
+        padding: 0;
+      }
+
+      .tips-strip {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .tips-strip span {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(17, 27, 38, 0.6);
+        border: 1px solid var(--line-strong);
+      }
+
+      .back-button,
+      .cta-button,
+      .gradient-button,
+      .outline-button {
+        border-radius: 14px;
+        min-height: 46px;
+        padding: 0 20px;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease,
+          opacity 180ms ease;
+      }
+
+      .back-button:hover,
+      .cta-button:hover,
+      .gradient-button:hover,
+      .outline-button:hover {
+        transform: translateY(-1px);
+      }
+
+      .back-button {
+        background: rgba(17, 27, 38, 0.9);
+        color: var(--text-main);
+        border: 1px solid var(--line);
+      }
+
+      .cta-button,
+      .gradient-button {
+        color: white;
+        background: linear-gradient(
+          90deg,
+          var(--gold-deep),
+          var(--gold-main),
+          var(--blue-light)
+        );
+        box-shadow: 0 14px 28px rgba(18, 61, 99, 0.24);
+      }
+
+      .outline-button {
+        color: var(--gold-soft);
+        background: transparent;
+        border: 2px solid var(--gold-main);
+      }
+
+      .cta-button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .contact-form {
+        margin-top: 28px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .two-columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .contact-form label {
+        display: grid;
+        gap: 10px;
+      }
+
+      .contact-form span {
+        font-weight: 700;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        min-height: 58px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        outline: none;
+        color: var(--text-main);
+        background: rgba(17, 27, 38, 0.86);
+        padding: 16px 18px;
+      }
+
+      .contact-form textarea {
+        min-height: 122px;
+        resize: vertical;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        border-color: rgba(200, 159, 61, 0.42);
+        box-shadow: 0 0 0 4px rgba(200, 159, 61, 0.08);
+      }
+
+      .result-view.hidden,
+      .wizard.hidden,
+      .encabezado-diagnostico.hidden {
+        display: none !important;
+      }
+
+      .result-shell {
+        border-color: var(--line-strong);
+        padding-bottom: 38px;
+      }
+
+      .result-header {
+        text-align: center;
+      }
+
+      .result-icon {
+        width: 82px;
+        height: 82px;
+        margin: 0 auto 18px;
+        border-radius: 24px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--gold-main), var(--blue-light));
+      }
+
+      .result-icon svg {
+        width: 42px;
+        fill: white;
+      }
+
+      .result-header h3 {
+        font-size: clamp(2.2rem, 4vw, 3.4rem);
+      }
+
+      .result-header p {
+        margin-top: 12px;
+        font-size: 1.2rem;
+      }
+
+      .result-score-card {
+        margin-top: 28px;
+        padding: 34px;
+        text-align: center;
+        border-radius: 24px;
+        background: linear-gradient(
+          180deg,
+          rgba(18, 61, 99, 0.26),
+          rgba(17, 27, 38, 0.92)
+        );
+      }
+
+      .result-score-card > span {
+        color: var(--text-soft);
+      }
+
+      .score-ring {
+        --score-angle: 180deg;
+        width: 132px;
+        height: 132px;
+        margin: 18px auto;
+        padding: 8px;
+        border-radius: 999px;
+        background:
+          radial-gradient(
+            circle at center,
+            transparent 56%,
+            rgba(255, 255, 255, 0.04) 57%,
+            transparent 58%
+          ),
+          conic-gradient(
+            var(--gold-main),
+            var(--blue-light) var(--score-angle),
+            rgba(255, 255, 255, 0.08) 0
+          );
+      }
+
+      .score-ring-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          180deg,
+          rgba(17, 27, 38, 0.94),
+          rgba(10, 17, 24, 0.94)
+        );
+      }
+
+      .score-ring-inner strong {
+        font-size: 2.2rem;
+        letter-spacing: -0.05em;
+      }
+
+      .risk-label {
+        color: var(--gold-soft);
+        font-size: 1.3rem;
+      }
+
+      .result-grid {
+        margin-top: 26px;
+        display: grid;
+        gap: 22px;
+      }
+
+      .result-panel {
+        border-radius: 24px;
+        padding: 28px;
+        background: rgba(17, 27, 38, 0.88);
+        border: 1px solid var(--line);
+      }
+
+      .identified-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .severity {
+        text-align: right;
+      }
+
+      .severity strong {
+        display: block;
+        color: var(--gold-soft);
+        font-size: 1.35rem;
+      }
+
+      .severity span {
+        color: var(--text-soft);
+      }
+
+      .recommendations {
+        background: linear-gradient(
+          180deg,
+          rgba(18, 61, 99, 0.22),
+          rgba(17, 27, 38, 0.78)
+        );
+      }
+
+      .recommendations ul {
+        margin: 0;
+        padding-left: 24px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .recommendations li {
+        font-size: 1.12rem;
+        line-height: 1.45;
+      }
+
+      .result-summary {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .summary-card {
+        padding: 18px 16px;
+        border-radius: 20px;
+        background: rgba(17, 27, 38, 0.78);
+        border: 1px solid var(--line);
+      }
+
+      .result-actions {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .result-footnote {
+        margin: 16px 0 0;
+        text-align: center;
+      }
+
+      @media (max-width: 820px) {
+        .problem-grid,
+        .result-summary,
+        .result-actions,
+        .two-columns {
+          grid-template-columns: 1fr;
+        }
+
+        .panel-heading,
+        .panel-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .pagina-diagnostico {
+          padding-top: 52px;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        .panel-card,
+        .result-shell {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controles-menu">
+      <button class="boton-menu" type="button" aria-label="Abrir menu lateral">
+        <i class="bx bx-menu"></i>
+      </button>
+      <button
+        class="boton-fijar"
+        type="button"
+        aria-label="Fijar menu lateral"
+        aria-pressed="false"
+      >
+        <i class="bx bx-pin"></i>
+      </button>
+    </div>
+
+    <aside class="menu-lateral">
+      <div class="marca-menu-lateral">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+        <p>Accesos directos del portal</p>
+      </div>
+
+      <nav class="enlaces-menu-lateral">
+        <a href="planes.html"><i class="bx bx-layer"></i>Planes</a>
+        <a href="contacto.html"><i class="bx bx-phone-call"></i>Contacto</a>
+        <a href="nosotros.html"
+          ><i class="bx bx-buildings"></i>Acerca de nosotros</a
+        >
+      </nav>
+    </aside>
+
+    <div class="fondo-menu-lateral"></div>
+
+    <header class="encabezado-sitio">
+      <nav class="barra-navegacion">
+        <a href="index.html" class="logo">Zona<span>Park</span></a>
+
+        <ul class="enlaces-navegacion">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="diagnostico.html" class="activo">Diagnostico</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="pagina-diagnostico">
+        <section class="encabezado-diagnostico" id="wizardHero">
+          <p class="eyebrow">Diagnostico</p>
+          <h1>Evaluacion guiada para tu parqueo.</h1>
+          <p>
+            Completa estos pasos y recibe un pre-diagnostico visual sobre el
+            estado de tu espacio de estacionamiento.
+          </p>
+        </section>
+
+        <section class="wizard">
+          <div class="steps">
+            <div class="step-item current">
+              <div class="step-bubble">1</div>
+              <strong>Identifica Problemas</strong>
+              <span>Selecciona los principales</span>
+            </div>
+            <div class="step-item">
+              <div class="step-bubble">2</div>
+              <strong>Sube Fotos</strong>
+              <span>Documentacion visual</span>
+            </div>
+            <div class="step-item">
+              <div class="step-bubble">3</div>
+              <strong>Tus Datos</strong>
+              <span>Información de contacto</span>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <section class="panel active" data-panel="1">
+            <div class="panel-card">
+              <h3>Cual es tu problema principal?</h3>
+
+              <div class="problem-grid">
+                <button
+                  class="problem-card"
+                  data-problem="Se Inunda"
+                  data-score="9"
+                  data-detail="Agua acumulada despues de lluvias"
+                  data-recommendation="Nivelacion urgente del terreno y mejora del drenaje superficial."
+                >
+                  <span class="problem-icon">◔</span>
+                  <span class="problem-copy">
+                    <strong>Se Inunda</strong>
+                    <small>Agua acumulada despues de lluvias</small>
+                  </span>
+                </button>
+
+                <button
+                  class="problem-card"
+                  data-problem="Hay Hoyos"
+                  data-score="8"
+                  data-detail="Baches y grietas profundas"
+                  data-recommendation="Reparacion estructural de paños con concreto de alta resistencia."
+                >
+                  <span class="problem-icon">!</span>
+                  <span class="problem-copy">
+                    <strong>Hay Hoyos</strong>
+                    <small>Baches y grietas profundas</small>
+                  </span>
+                </button>
+
+                <button
+                  class="problem-card"
+                  data-problem="Senalizacion Borrada"
+                  data-score="5"
+                  data-detail="Lineas y simbolos invisibles"
+                  data-recommendation="Repintado tecnico con recubrimiento de alta visibilidad."
+                >
+                  <span class="problem-icon">⌁</span>
+                  <span class="problem-copy">
+                    <strong>Senalizacion Borrada</strong>
+                    <small>Lineas y simbolos invisibles</small>
+                  </span>
+                </button>
+
+                <button
+                  class="problem-card"
+                  data-problem="Se Parquean Mal"
+                  data-score="6"
+                  data-detail="Flujo vehicular caotico"
+                  data-recommendation="Rediseno del flujo vehicular con mejor distribucion de plazas."
+                >
+                  <span class="problem-icon">△</span>
+                  <span class="problem-copy">
+                    <strong>Se Parquean Mal</strong>
+                    <small>Flujo vehicular caotico</small>
+                  </span>
+                </button>
+              </div>
+
+              <p class="helper-text">
+                Puedes seleccionar multiples problemas para un diagnostico mas
+                preciso.
+              </p>
+
+              <div class="panel-actions">
+                <div class="support-chip">4 criterios disponibles</div>
+                <button class="cta-button" id="toStep2" disabled>
+                  Continuar
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="2">
+            <div class="panel-card">
+              <div class="panel-heading">
+                <div>
+                  <h3>Sube fotos de tu parqueo</h3>
+                  <p>Agrega imagenes frontales, laterales o detalles criticos.</p>
+                </div>
+                <div class="mini-stat">
+                  <span>Consejo</span>
+                  <strong>3 fotos ideales</strong>
+                </div>
+              </div>
+
+              <label class="upload-zone" for="imageUpload">
+                <input
+                  id="imageUpload"
+                  type="file"
+                  accept=".png,.jpg,.jpeg"
+                  multiple
+                />
+                <span class="upload-icon">⇪</span>
+                <strong>Haz clic para subir imagenes</strong>
+                <small>PNG, JPG hasta 10MB</small>
+              </label>
+
+              <div class="uploads-block">
+                <h4>Archivos subidos (<span id="uploadCount">0</span>)</h4>
+                <div id="uploadList" class="upload-list">
+                  <p class="empty-state">Todavia no has agregado archivos.</p>
+                </div>
+              </div>
+
+              <div class="tips-strip">
+                <span>Incluye zonas con sombra y con luz.</span>
+                <span>Enfoca grietas o acumulacion de agua.</span>
+                <span>Evita fotos borrosas.</span>
+              </div>
+
+              <div class="panel-actions">
+                <button class="back-button" data-back="1">Atras</button>
+                <button class="cta-button" id="toStep3" disabled>
+                  Continuar
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="3">
+            <div class="panel-card">
+              <div class="panel-heading">
+                <div>
+                  <h3>Tus datos de contacto</h3>
+                  <p>
+                    Con esto podremos enviarte una copia del pre-diagnostico.
+                  </p>
+                </div>
+                <div class="mini-stat">
+                  <span>Tiempo estimado</span>
+                  <strong>Menos de 1 min</strong>
+                </div>
+              </div>
+
+              <form id="contactForm" class="contact-form">
+                <label>
+                  <span>Nombre Completo *</span>
+                  <input
+                    name="name"
+                    type="text"
+                    placeholder="Juan Perez"
+                    required
+                  />
+                </label>
+
+                <div class="two-columns">
+                  <label>
+                    <span>Email *</span>
+                    <input
+                      name="email"
+                      type="email"
+                      placeholder="juan@ejemplo.com"
+                      required
+                    />
+                  </label>
+                  <label>
+                    <span>Telefono</span>
+                    <input
+                      name="phone"
+                      type="tel"
+                      placeholder="+1 809 000 0000"
+                    />
+                  </label>
+                </div>
+
+                <label>
+                  <span>Ubicacion del Parqueo</span>
+                  <input
+                    name="location"
+                    type="text"
+                    placeholder="Santo Domingo, Republica Dominicana"
+                  />
+                </label>
+
+                <label>
+                  <span>Notas Adicionales</span>
+                  <textarea
+                    name="notes"
+                    rows="4"
+                    placeholder="Cuentanos mas sobre el estado actual del parqueo..."
+                  ></textarea>
+                </label>
+
+                <div class="panel-actions">
+                  <button type="button" class="back-button" data-back="2">
+                    Atras
+                  </button>
+                  <button type="submit" class="cta-button">
+                    Generar diagnostico
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </section>
+
+        <section class="result-view hidden" id="resultView">
+          <article class="result-shell">
+            <div class="result-header">
+              <div class="result-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M6 3h8l4 4v14H6V3Zm8 1.5V8h3.5L14 4.5ZM8 11h8v1.5H8V11Zm0 4h8v1.5H8V15Zm0-8h3v1.5H8V7Z"
+                  ></path>
+                </svg>
+              </div>
+              <h3>Pre-Diagnostico Generado</h3>
+              <p id="resultSubtitle">Analisis completado</p>
+            </div>
+
+            <div class="result-score-card">
+              <span>Nivel de Riesgo</span>
+              <div class="score-ring" id="scoreRing">
+                <div class="score-ring-inner">
+                  <strong id="scoreValue">0/10</strong>
+                </div>
+              </div>
+              <strong class="risk-label" id="riskLabel">Riesgo Moderado</strong>
+            </div>
+
+            <div class="result-grid">
+              <section class="result-panel">
+                <h4>Problemas Identificados</h4>
+                <div id="identifiedProblems" class="identified-list"></div>
+              </section>
+
+              <section class="result-panel recommendations">
+                <h4>Recomendaciones</h4>
+                <ul id="recommendationsList"></ul>
+              </section>
+            </div>
+
+            <div class="result-summary">
+              <div class="summary-card">
+                <span>Archivos analizados</span>
+                <strong id="filesAnalyzed">0 archivos</strong>
+              </div>
+              <div class="summary-card">
+                <span>Contacto</span>
+                <strong id="contactMail">sin correo</strong>
+              </div>
+              <div class="summary-card">
+                <span>Ubicacion</span>
+                <strong id="parkingLocation">pendiente</strong>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="gradient-button" id="downloadPdf">
+                Descargar PDF
+              </button>
+              <button class="outline-button" id="restartFlow">
+                Nuevo Diagnostico
+              </button>
+            </div>
+
+            <p class="result-footnote" id="resultFootnote">
+              Te enviaremos una copia del resumen.
+            </p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacto">
+      <div class="contenedor-footer">
+        <div class="marca-footer">
+          <a href="index.html" class="logo">Zona<span>Park</span></a>
+          <p>
+            Soluciones modernas para transformar parqueos en espacios mas
+            limpios, visibles y funcionales.
+          </p>
+        </div>
+
+        <div class="enlaces-footer">
+          <h4>Navegacion</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="planes.html">Planes</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+          </ul>
+        </div>
+
+        <div class="contacto-footer">
+          <h4>Contacto</h4>
+          <p>Email: contacto@zonapark.com</p>
+          <p>Tel: +1 849-565-3344</p>
+          <p>Ubicacion: Santo Domingo, Republica Dominicana</p>
+        </div>
+      </div>
+
+      <div class="pie-footer">
+        <p>&copy; 2026 ZonaPark. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="Script.js"></script>
+    <script>
+      const state = {
+        step: 1,
+        selectedProblems: [],
+        files: [],
+        contact: null,
+      };
+
+      const panels = Array.from(document.querySelectorAll(".panel"));
+      const stepItems = Array.from(document.querySelectorAll(".step-item"));
+      const progressFill = document.getElementById("progressFill");
+      const problemCards = Array.from(document.querySelectorAll(".problem-card"));
+      const toStep2 = document.getElementById("toStep2");
+      const toStep3 = document.getElementById("toStep3");
+      const uploadInput = document.getElementById("imageUpload");
+      const uploadList = document.getElementById("uploadList");
+      const uploadCount = document.getElementById("uploadCount");
+      const contactForm = document.getElementById("contactForm");
+      const resultView = document.getElementById("resultView");
+      const wizardHero = document.getElementById("wizardHero");
+      const wizard = document.querySelector(".wizard");
+      const identifiedProblems = document.getElementById("identifiedProblems");
+      const recommendationsList = document.getElementById("recommendationsList");
+      const scoreRing = document.getElementById("scoreRing");
+      const scoreValue = document.getElementById("scoreValue");
+      const riskLabel = document.getElementById("riskLabel");
+      const resultSubtitle = document.getElementById("resultSubtitle");
+      const filesAnalyzed = document.getElementById("filesAnalyzed");
+      const contactMail = document.getElementById("contactMail");
+      const parkingLocation = document.getElementById("parkingLocation");
+      const resultFootnote = document.getElementById("resultFootnote");
+      const downloadPdf = document.getElementById("downloadPdf");
+      const restartFlow = document.getElementById("restartFlow");
+
+      function setStep(step) {
+        state.step = step;
+
+        panels.forEach((panel) => {
+          panel.classList.toggle("active", Number(panel.dataset.panel) === step);
+        });
+
+        stepItems.forEach((item, index) => {
+          const marker = index + 1;
+          item.classList.toggle("current", marker === step);
+          item.classList.toggle("done", marker < step);
+        });
+
+        progressFill.style.width = `${(step / 3) * 100}%`;
+      }
+
+      function updateProblemSelection() {
+        state.selectedProblems = problemCards
+          .filter((card) => card.classList.contains("selected"))
+          .map((card) => ({
+            name: card.dataset.problem,
+            score: Number(card.dataset.score),
+            detail: card.dataset.detail,
+            recommendation: card.dataset.recommendation,
+          }));
+
+        toStep2.disabled = state.selectedProblems.length === 0;
+      }
+
+      problemCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          card.classList.toggle("selected");
+          updateProblemSelection();
+        });
+      });
+
+      toStep2.addEventListener("click", () => setStep(2));
+      toStep3.addEventListener("click", () => setStep(3));
+
+      document.querySelectorAll("[data-back]").forEach((button) => {
+        button.addEventListener("click", () =>
+          setStep(Number(button.dataset.back))
+        );
+      });
+
+      function formatFileSize(size) {
+        if (size < 1024) return `${size} B`;
+        if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+        return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function renderUploads() {
+        uploadCount.textContent = String(state.files.length);
+        toStep3.disabled = state.files.length === 0;
+
+        if (!state.files.length) {
+          uploadList.innerHTML =
+            '<p class="empty-state">Todavia no has agregado archivos.</p>';
+          return;
+        }
+
+        uploadList.innerHTML = state.files
+          .map(
+            (file, index) => `
+              <div class="upload-item">
+                <div class="upload-file-icon">▣</div>
+                <div class="upload-meta">
+                  <strong>${file.name}</strong>
+                  <span>${formatFileSize(file.size)}</span>
+                </div>
+                <button type="button" class="remove-file" data-remove-file="${index}">Eliminar</button>
+              </div>
+            `
+          )
+          .join("");
+
+        document.querySelectorAll("[data-remove-file]").forEach((button) => {
+          button.addEventListener("click", () => {
+            state.files.splice(Number(button.dataset.removeFile), 1);
+            renderUploads();
+          });
+        });
+      }
+
+      uploadInput.addEventListener("change", (event) => {
+        const incomingFiles = Array.from(event.target.files || []);
+        state.files = [...state.files, ...incomingFiles];
+        uploadInput.value = "";
+        renderUploads();
+      });
+
+      function getRiskLabel(score) {
+        if (score >= 8) return "Riesgo Alto";
+        if (score >= 5) return "Riesgo Medio";
+        return "Riesgo Bajo";
+      }
+
+      function renderResult() {
+        const averageScore = Math.max(
+          1,
+          Math.round(
+            state.selectedProblems.reduce((sum, item) => sum + item.score, 0) /
+              state.selectedProblems.length
+          )
+        );
+
+        scoreRing.style.setProperty("--score-angle", `${averageScore * 36}deg`);
+        scoreValue.textContent = `${averageScore}/10`;
+        riskLabel.textContent = getRiskLabel(averageScore);
+
+        identifiedProblems.innerHTML = state.selectedProblems
+          .map(
+            (problem) => `
+              <article class="identified-item">
+                <div class="issue-icon">!</div>
+                <div class="issue-copy">
+                  <strong>${problem.name}</strong>
+                  <small>${problem.detail}</small>
+                </div>
+                <div class="severity">
+                  <strong>${problem.score}/10</strong>
+                  <span>Severidad</span>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+
+        const recommendations = [
+          ...new Set(state.selectedProblems.map((item) => item.recommendation)),
+          "Agenda una inspeccion tecnica para validar espesores, pendientes y senalizacion.",
+        ];
+
+        recommendationsList.innerHTML = recommendations
+          .map((item) => `<li>${item}</li>`)
+          .join("");
+        resultSubtitle.textContent = `Analisis completado para ${
+          state.contact.name || "tu parqueo"
+        }`;
+        filesAnalyzed.textContent = `${state.files.length} archivo${
+          state.files.length === 1 ? "" : "s"
+        }`;
+        contactMail.textContent = state.contact.email || "sin correo";
+        parkingLocation.textContent =
+          state.contact.location || "ubicacion pendiente";
+        resultFootnote.textContent = `Hemos preparado una copia para ${
+          state.contact.email || "tu correo principal"
+        }.`;
+      }
+
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(contactForm);
+        state.contact = {
+          name: String(formData.get("name") || "").trim(),
+          email: String(formData.get("email") || "").trim(),
+          phone: String(formData.get("phone") || "").trim(),
+          location: String(formData.get("location") || "").trim(),
+          notes: String(formData.get("notes") || "").trim(),
+        };
+
+        renderResult();
+        resultView.classList.remove("hidden");
+        wizardHero.classList.add("hidden");
+        wizard.classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      downloadPdf.addEventListener("click", () => {
+        window.print();
+      });
+
+      restartFlow.addEventListener("click", () => {
+        state.step = 1;
+        state.selectedProblems = [];
+        state.files = [];
+        state.contact = null;
+
+        problemCards.forEach((card) => card.classList.remove("selected"));
+        contactForm.reset();
+        renderUploads();
+        updateProblemSelection();
+        setStep(1);
+
+        resultView.classList.add("hidden");
+        wizardHero.classList.remove("hidden");
+        wizard.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      renderUploads();
+      updateProblemSelection();
+      setStep(1);
+    </script>
+  </body>
+   <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {},
+      Tawk_LoadStart = new Date();
+    (function () {
+      var s1 = document.createElement("script"),
+        s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/69bda5eb6bf0301c39b08bf5/1jk6d087s";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
+</html>

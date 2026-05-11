@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>ZonaPark - Servicios Internos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="sistema-interno.css" />
+  </head>
+  <body data-page="servicios">
+    <div class="sistema-empleados">
+      <aside class="barra-lateral">
+        <div class="marca-sistema">
+          <a href="index.html">Zona<span>Park</span></a>
+          <p>Sistema interno de operaciones</p>
+        </div>
+        <nav class="menu-sistema">
+          <a href="empleados.html"><i class="bx bx-home-alt-2"></i>Resumen</a>
+          <a href="clientes.html"><i class="bx bx-user-plus"></i>Clientes</a>
+          <a href="proyectos-admin.html"><i class="bx bx-briefcase-alt-2"></i>Proyectos</a>
+          <a href="seguimiento-admin.html"><i class="bx bx-list-check"></i>Seguimiento</a>
+          <a href="galeria-admin.html"><i class="bx bx-image-add"></i>Galería</a>
+          <a href="servicios-admin.html" class="activo"><i class="bx bx-wrench"></i>Servicios</a>
+          <a href="notificaciones-admin.html"><i class="bx bx-bell"></i>Notificaciones</a>
+          <a href="proyectos.html"><i class="bx bx-user-circle"></i>Zona cliente</a>
+          <a href="index.html"><i class="bx bx-left-arrow-alt"></i>Volver al portal</a>
+        </nav>
+      </aside>
+
+      <main class="contenido-sistema">
+        <section class="barra-superior">
+          <div>
+            <h1>Servicios</h1>
+            <p>Listado de servicios contratados y asignados.</p>
+          </div>
+          <div class="acciones-superiores">
+            <a href="proyectos-admin.html" class="boton-principal" style="text-decoration:none;display:inline-flex;align-items:center;">Agregar servicio</a>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top: 20px;">
+          <div class="cabecera-panel">
+            <div>
+              <h2>Tabla de servicios</h2>
+              <p>Mostrará el detalle de servicios abiertos por proyecto.</p>
+            </div>
+            <span class="etiqueta">Conectado</span>
+          </div>
+
+          <div class="tabla">
+            <div class="fila fila-servicios encabezado">
+              <div>Servicio</div>
+              <div>Proyecto</div>
+              <div>Responsable</div>
+              <div>Estado</div>
+              <div>Accion</div>
+            </div>
+          </div>
+
+          <div id="tablaServiciosContenido" class="tabla" hidden></div>
+
+          <div class="panel-vacio" id="vacioServicios" style="margin-top: 14px;">
+            <div>
+              <i class="bx bx-wrench"></i>
+              <h3>No hay servicios asignados</h3>
+              <p>
+                Cuando registremos el primer servicio desde proyectos, esta tabla
+                mostrará el proyecto asociado, responsables y estado actual.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="sistema-interno.js"></script>
+  </body>
+</html>
